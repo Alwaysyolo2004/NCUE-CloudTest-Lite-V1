@@ -1,0 +1,46 @@
+{
+ "truth_top5": [
+  904,
+  906,
+  202,
+  105,
+  902
+ ],
+ "seeds": 20,
+ "results": {
+  "一般": {
+   "卡關指數（本系統）": {
+    "precision_at_5": 0.93,
+    "sd": 0.095,
+    "spam_topic_in_top5": 0
+   },
+   "看不懂點擊次數": {
+    "precision_at_5": 0.87,
+    "sd": 0.114,
+    "spam_topic_in_top5": 0
+   },
+   "總停留時間": {
+    "precision_at_5": 0.92,
+    "sd": 0.098,
+    "spam_topic_in_top5": 0
+   }
+  },
+  "加入 1 位洗版學生": {
+   "卡關指數（本系統）": {
+    "precision_at_5": 0.93,
+    "sd": 0.095,
+    "spam_topic_in_top5": 0.05
+   },
+   "看不懂點擊次數": {
+    "precision_at_5": 0.75,
+    "sd": 0.107,
+    "spam_topic_in_top5": 0.95
+   },
+   "總停留時間": {
+    "precision_at_5": 0.92,
+    "sd": 0.098,
+    "spam_topic_in_top5": 0.05
+   }
+  }
+ }
+}

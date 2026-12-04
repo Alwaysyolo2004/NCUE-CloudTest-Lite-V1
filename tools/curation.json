@@ -1,0 +1,488 @@
+{
+  "_說明": "人工校對設定：章節名稱、主題頁碼範圍、每個主題的重點。頁碼為原始 PDF 頁碼。沒有寫在這裡的新章節，清洗程式會自動依投影片標題切主題。 沒有 start 的主題 = 講義沒有投影片、只有考題的主題；virtual=true 的章節 = 沒有講義 PDF、只有考題。",
+  "course": "資料結構 Data Structures（鄧德雋老師講義，彰師大資工）",
+  "chapters": {
+    "1": {
+      "title": "Basic Concept 基本概念",
+      "topics": [
+        {
+          "name": "程式開發流程與演算法定義",
+          "start": 1,
+          "points": [
+            "演算法五大條件：Input ≥ 0、Output ≥ 1、Definiteness、Finiteness、Effectiveness（常考填空/選擇）",
+            "Waterfall model：需求 → 分析 → 設計 → 實作 → 測試 → 維護"
+          ]
+        },
+        {
+          "name": "遞迴 Recursion",
+          "start": 4,
+          "points": [
+            "種類：Direct / Indirect / Tail recursion",
+            "與迴圈比較：好設計、好讀、省 code space；但吃 stack space、較慢",
+            "解題技巧：先找 (a) 終止條件 (b) 遞迴關係"
+          ]
+        },
+        {
+          "name": "Data Type 與 ADT",
+          "start": 6,
+          "points": [
+            "Data type = 物件集合 + 作用在其上的運算",
+            "ADT 只規定物件與運算的「規格」，與實作方式分離"
+          ]
+        },
+        {
+          "name": "效能分析與 Step Count",
+          "start": 11,
+          "points": [
+            "Performance analysis（理論）vs. measurement（實測）",
+            "Step count / tabular method：逐行算 s/e × frequency"
+          ]
+        },
+        {
+          "name": "Big-O 漸進符號",
+          "start": 18,
+          "points": [
+            "f(n)=O(g(n))：存在 c, n0 使 f(n) ≤ c·g(n), ∀n ≥ n0（上界）",
+            "常見成長順序：1 < log n < n < n log n < n² < n³ < 2ⁿ < n! < nⁿ",
+            "比大小可用取 log 或 L'Hospital 法則；這一段是歷屆題最多的地方"
+          ]
+        },
+        {
+          "name": "Ω、Θ 符號",
+          "start": 32,
+          "points": [
+            "Ω：下界，f(n) ≥ c·g(n)",
+            "Θ：同時是上界與下界，c1·g(n) ≤ f(n) ≤ c2·g(n)"
+          ]
+        },
+        {
+          "name": "迴圈與遞迴式的時間複雜度",
+          "start": 37,
+          "points": [
+            "巢狀迴圈：算最內層執行次數（Σ 累加）",
+            "常見遞迴式：T(n)=2T(n/2)+n → O(n log n)；T(n)=T(n/2)+1 → O(log n)；T(n)=T(n-1)+n → O(n²)；T(n)=2T(n-1)+1 → O(2ⁿ)"
+          ]
+        }
+      ]
+    },
+    "2": {
+      "title": "Arrays 陣列",
+      "topics": [
+        {
+          "name": "陣列定義與 C 語言陣列",
+          "start": 1,
+          "points": [
+            "陣列是 <index, value> 的集合；C 的 int list[5] 與 int *list 在宣告、配置上的差異"
+          ]
+        },
+        {
+          "name": "陣列位址計算（Row/Column-major）",
+          "start": 5,
+          "points": [
+            "1D：A[i] = l0 + (i − 下界) × d",
+            "2D Row-major：l0 + [(i−l1)·列寬 + (j−l2)] × d；Column-major 反過來",
+            "已知兩個元素位址 → 先解出 l0 與列寬再求第三個（雲科大、輔大、交大都考過）",
+            "本章歷屆題全部集中在這裡"
+          ]
+        },
+        {
+          "name": "稀疏矩陣與矩陣轉置",
+          "start": 22,
+          "points": [
+            "以 <row, col, value> triples 儲存非零項",
+            "Fast transpose：先算每個 column 的起始位置，時間 O(columns + elements)"
+          ]
+        },
+        {
+          "name": "特殊矩陣（三角、對稱）",
+          "start": 29,
+          "points": [
+            "下三角矩陣 row-major：A[i][j] 位置 = i(i−1)/2 + j；column-major 公式不同要分清楚",
+            "對稱矩陣只需存一半"
+          ]
+        }
+      ]
+    },
+    "3": {
+      "title": "Stacks and Queues 堆疊與佇列",
+      "topics": [
+        {
+          "name": "Stack 堆疊",
+          "start": 1,
+          "points": [
+            "LIFO；push / pop / IsFull / IsEmpty",
+            "系統堆疊：函式呼叫存 return address、old frame pointer",
+            "Catalan number：n 筆資料依序 push、可穿插 pop 的輸出排列數 = C(2n,n)/(n+1)"
+          ]
+        },
+        {
+          "name": "Queue 佇列（線性）",
+          "start": 10,
+          "points": [
+            "FIFO；front 指向第一個元素前一格、rear 指向最後一個",
+            "線性佇列的問題：rear 到底後前面空位無法再用"
+          ]
+        },
+        {
+          "name": "Circular Queue 環狀佇列",
+          "start": 18,
+          "points": [
+            "rear = (rear+1) % MAX；front == rear 表示空",
+            "為了分辨空與滿，通常犧牲一格：(rear+1) % MAX == front 表示滿"
+          ]
+        },
+        {
+          "name": "運算式求值與中序/後序/前序",
+          "start": 26,
+          "points": [
+            "運算子優先權與結合性表",
+            "Infix → Postfix：用 stack 存運算子，遇到較低優先權就 pop",
+            "直覺法：加括號後把運算子移到右括號（postfix）或左括號（prefix）"
+          ]
+        }
+      ]
+    },
+    "4": {
+      "title": "Lists 鏈結串列",
+      "topics": [
+        {
+          "name": "指標與動態配置",
+          "start": 1,
+          "points": [
+            "malloc / free；指標誤用的危險（dangling pointer、未初始化）"
+          ]
+        },
+        {
+          "name": "單向鏈結串列",
+          "start": 5,
+          "points": [
+            "node = data + link；insert / delete 要處理串列為空與刪頭節點",
+            "delete(ptr, trail, node)：trail 是前一個節點"
+          ]
+        },
+        {
+          "name": "鏈結堆疊與佇列",
+          "start": 22,
+          "points": [
+            "用 linked list 實作多個 stack / queue，不會有容量浪費"
+          ]
+        },
+        {
+          "name": "多項式表示與相加",
+          "start": 29,
+          "points": [
+            "節點存 coef、expon、link",
+            "padd：比較兩邊指數，三種 case；時間 O(m+n)"
+          ]
+        },
+        {
+          "name": "環狀串列與可用串列",
+          "start": 39,
+          "points": [
+            "Available list：get_node / ret_node 重複利用節點",
+            "Circular list 加 head node 可簡化邊界判斷；erase 可 O(1) 還給 avail"
+          ]
+        },
+        {
+          "name": "其他串列操作（反轉、串接、長度）",
+          "start": 46,
+          "points": [
+            "invert 用三個指標（lead, middle, trail）",
+            "環狀串列 insert_front 時讓 ptr 指向最後一個節點較方便"
+          ]
+        },
+        {
+          "name": "等價類 Equivalence Classes",
+          "start": 53,
+          "points": [
+            "等價關係：反身、對稱、遞移",
+            "用 seq[] 陣列 + linked list + stack 找出所有等價類"
+          ]
+        },
+        {
+          "name": "稀疏矩陣的鏈結表示",
+          "start": 62,
+          "points": [
+            "每個非零項節點有 down / right 兩個 link；每列每行有 head node"
+          ]
+        },
+        {
+          "name": "雙向鏈結串列",
+          "start": 73,
+          "points": [
+            "llink / rlink，可前後移動；ptr == ptr->llink->rlink == ptr->rlink->llink",
+            "dinsert / ddelete 各要改 4 / 2 個指標"
+          ]
+        }
+      ]
+    },
+    "5": {
+      "title": "Trees 樹",
+      "topics": [
+        {
+          "name": "樹的定義、術語與表示法",
+          "start": 1,
+          "points": [
+            "degree、leaf、level、height/depth 等術語",
+            "n 個節點、degree k 的樹用 k 個 link 表示會有 nk − (n−1) 個空 link"
+          ]
+        },
+        {
+          "name": "二元樹與基本性質",
+          "start": 10,
+          "points": [
+            "第 i 層最多 2^(i−1) 個節點；深度 k 最多 2^k − 1 個節點",
+            "n0 = n2 + 1（葉節點數 = 度數 2 節點數 + 1）",
+            "Skewed / Full / Complete binary tree 的差別；complete BT 可用陣列存（parent = i/2）"
+          ]
+        },
+        {
+          "name": "二元樹走訪 Traversal",
+          "start": 24,
+          "points": [
+            "Preorder / Inorder / Postorder（還有 level order）",
+            "前序或後序 + 中序 → 可決定唯一的二元樹；前序 + 後序不行",
+            "常見演算法：copy、equal、count、height、swap"
+          ]
+        },
+        {
+          "name": "運算式樹與命題演算",
+          "start": 39,
+          "points": [
+            "運算式樹的走訪對應 prefix / infix / postfix",
+            "Satisfiability problem：用 postorder 求值"
+          ]
+        },
+        {
+          "name": "引線二元樹 Threaded BT",
+          "start": 45,
+          "points": [
+            "把空 link 改成指向 inorder 前驅/後繼的 thread",
+            "需要 left_thread / right_thread 旗標；insucc 找中序後繼"
+          ]
+        },
+        {
+          "name": "二元搜尋樹 BST",
+          "start": 52,
+          "points": [
+            "左子樹 < 根 < 右子樹",
+            "刪除度數 2 的節點：用左子樹最大或右子樹最小取代",
+            "搜尋時間：平均 O(log n)、最差（skewed）O(n)"
+          ]
+        },
+        {
+          "name": "Heap 堆積",
+          "start": 62,
+          "points": [
+            "Max/Min heap 是 complete binary tree；用於 priority queue",
+            "Insert / Delete：O(log n)",
+            "建 heap：Top-down 逐一插入 O(n log n)；Bottom-up heapify O(n)"
+          ]
+        }
+      ]
+    },
+    "6": {
+      "title": "Graphs 圖形",
+      "virtual": true,
+      "note": "目前沒有第 6 章講義 PDF，這章只有考古題與題庫題目。",
+      "topics": [
+        {
+          "name": "圖的術語與表示法",
+          "points": [
+            "Adjacency matrix 與 adjacency list；無向圖矩陣對稱",
+            "degree、path、cycle、connected、complete graph（n(n−1)/2 條邊）",
+            "平面圖（planar）判斷：K5、K3,3 不是平面圖"
+          ]
+        },
+        {
+          "name": "DFS / BFS 與連通性",
+          "points": [
+            "DFS 用 stack（遞迴）、BFS 用 queue；用 adjacency list 時 O(n+e)",
+            "Depth-first / breadth-first spanning tree：依題目規定的鄰點順序走",
+            "Articulation point、biconnected component、strongly connected component"
+          ]
+        },
+        {
+          "name": "最小生成樹 MST",
+          "points": [
+            "Kruskal：邊由小到大，不成環就加入（用 union-find），O(e log e)",
+            "Prim：從起點每次加最近的頂點",
+            "Sollin：每個元件同時選最小邊；本課程期末與小考幾乎每年都考 MST"
+          ]
+        },
+        {
+          "name": "最短路徑",
+          "points": [
+            "Dijkstra：單一起點、不能有負邊",
+            "Bellman-Ford：可處理負邊、可偵測負環",
+            "Floyd-Warshall：所有點對 O(n³)；transitive closure"
+          ]
+        },
+        {
+          "name": "拓樸排序與 AOV / AOE",
+          "points": [
+            "AOV network 的拓樸排序：反覆移除 in-degree 為 0 的點",
+            "AOE network：最早/最晚開始時間、critical path"
+          ]
+        }
+      ]
+    },
+    "7": {
+      "title": "Sorting 排序",
+      "dedupe_note": "本檔第 9–84 頁與第 9 章（Advanced Search Trees）第 2–77 頁內容相同，已合併到第 9 章；第 9 章版本另修正了一個月份錯字（Jan → Jun）。",
+      "topics": [
+        {
+          "name": "排序分類",
+          "start": 1,
+          "points": [
+            "Internal vs. External、Stable vs. Unstable、時間複雜度"
+          ]
+        },
+        {
+          "name": "Quick Sort",
+          "start": 3,
+          "points": [
+            "選 pivot，i 從左找大於 pivot、j 從右找小於 pivot，交換直到交錯",
+            "平均 / 最佳 O(n log n)，最差（已排序）O(n²)；不穩定；遞迴需要 O(log n)~O(n) stack"
+          ]
+        },
+        {
+          "name": "基本排序（Insertion / Selection / Bubble）",
+          "points": [
+            "三者平均與最差都是 O(n²)；Insertion 和 Bubble 在已排序時最佳 O(n)",
+            "Insertion、Bubble 穩定；Selection 不穩定",
+            "常考：手動追蹤每一回合的結果、判斷哪個中間結果不可能出現"
+          ]
+        },
+        {
+          "name": "Merge Sort",
+          "points": [
+            "Divide and conquer，所有情況 O(n log n)、穩定",
+            "需要 O(n) 額外空間；也是外部排序的基礎"
+          ]
+        },
+        {
+          "name": "Heap Sort",
+          "points": [
+            "先 heapify 建 max heap（O(n)），再反覆把根換到最後並調整",
+            "所有情況 O(n log n)，不穩定，O(1) 額外空間"
+          ]
+        },
+        {
+          "name": "Radix / Bucket Sort",
+          "points": [
+            "不是比較式排序：LSD radix sort 時間 O(d(n+r))",
+            "穩定；常考手動追蹤每個位數分配到 bucket 的過程"
+          ]
+        },
+        {
+          "name": "搜尋與排序綜合比較",
+          "points": [
+            "Binary search 需要已排序且可隨機存取，O(log n)",
+            "比較式排序下限 Ω(n log n)（decision tree）",
+            "穩定性表：Insertion、Bubble、Merge、Radix 穩定；Selection、Quick、Heap 不穩定"
+          ]
+        }
+      ]
+    },
+    "8": {
+      "title": "Hashing 雜湊",
+      "topics": [
+        {
+          "name": "雜湊基本概念與術語",
+          "start": 1,
+          "points": [
+            "Hash function 算出 home address，到對應 bucket 存取",
+            "identifier density = n/T、loading density α = n/(s·b)；collision vs. overflow"
+          ]
+        },
+        {
+          "name": "雜湊函數設計",
+          "start": 5,
+          "points": [
+            "好的 hash function：計算簡單、分布均勻、少碰撞",
+            "常見方法：Mid-square、Division（mod，除數取質數）、Folding（shift / boundary）、Digit analysis"
+          ]
+        },
+        {
+          "name": "溢位處理 Overflow Handling",
+          "start": 11,
+          "points": [
+            "Linear probing：簡單但有 primary clustering",
+            "Quadratic probing：H(x) ± i² mod b，減少群聚",
+            "Rehashing：換下一個 hash function",
+            "Chaining：同址資料串成 linked list，最常考畫表"
+          ]
+        }
+      ],
+      "page_topic_overrides": {
+        "17": "雜湊函數設計"
+      }
+    },
+    "9": {
+      "title": "Advanced Search Trees 進階搜尋樹",
+      "topics": [
+        {
+          "name": "Min-Max Heap",
+          "start": 1,
+          "points": [
+            "Double-ended priority queue：同時能取最小與最大",
+            "偶數層（含 root）是 min level、奇數層是 max level",
+            "Insert 先比父節點決定走 verify-min 或 verify-max；各操作 O(log n)"
+          ]
+        },
+        {
+          "name": "Deap",
+          "start": 16,
+          "points": [
+            "root 為空；左子樹是 min heap、右子樹是 max heap",
+            "左邊節點 i 對應右邊 j；需滿足 min 側 ≤ 對應 max 側",
+            "Insert / Delete O(log n)"
+          ]
+        },
+        {
+          "name": "Extended BT 與路徑長",
+          "start": 29,
+          "points": [
+            "n 個內部節點 → n+1 個外部節點",
+            "E = I + 2n（外部路徑長 = 內部路徑長 + 2n）；skewed 與 full 時 I、E 的公式"
+          ]
+        },
+        {
+          "name": "AVL Tree",
+          "start": 35,
+          "points": [
+            "每個節點左右子樹高度差 ≤ 1（balance factor ∈ {−1,0,1}）",
+            "四種失衡：LL、RR、LR、RL；找最近的失衡點做旋轉",
+            "高度 h 最少節點數 N(h) = N(h−1) + N(h−2) + 1（類費氏）；歷屆題最多的主題之一"
+          ]
+        },
+        {
+          "name": "m-way Search Tree",
+          "start": 51,
+          "points": [
+            "每個節點最多 m−1 個 key、m 個子樹；高度 h 最多 (m^h − 1)/(m − 1) 個節點"
+          ]
+        },
+        {
+          "name": "B Tree",
+          "start": 53,
+          "points": [
+            "order m：root 至少 2 個子樹，其他內部節點至少 ⌈m/2⌉ 個子樹；所有葉子在同一層",
+            "Insert 溢位 → split 中間 key 往上；Delete 不足 → 先向兄弟借（rotation），借不到才 combine",
+            "2-3 tree = B tree of order 3（台大、交大都考過）"
+          ]
+        },
+        {
+          "name": "Huffman Tree 與加權外部路徑",
+          "start": 69,
+          "points": [
+            "W.E.P.L. = Σ（外部節點權重 × 深度）",
+            "Huffman：每次合併最小的兩個權重，得到最小 W.E.P.L.",
+            "應用：Huffman code、指令 opcode 平均長度（交大、清大愛考）"
+          ]
+        }
+      ]
+    }
+  }
+}

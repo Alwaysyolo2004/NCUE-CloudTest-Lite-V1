@@ -1,0 +1,141 @@
+{
+  "_說明": "本課程歷屆考題（人工轉錄 + 人工標章節主題）。topics 第一個是主要主題，其餘是同題也有考到的主題。topic id = 章×100 + 主題序號（見 curation.json）。page = 題目在 PDF 第幾頁（掃描檔用）；文字型 PDF 會自動偵測。只用 page 1 的檔案設 only_pages。answer 只收老師提供的解答，學生手寫的不收。",
+  "exams": [
+    {"file": "未標年份_小考題目.pdf", "title": "小考題目（未標年份）", "year": null, "kind": "小考",
+     "questions": [
+      {"no": 1, "topics": [105], "text": "Ordering by asymptotic growth rates: (a) log(n!) (b) 4^log(n) (c) (n-1)! (d) n·2^n (e) (log n)^log n"},
+      {"no": 2, "topics": [107], "text": "What is the time complexity of the nested loops below? (n is a power of 2)  i=n; while(i>=1){ j=i; while(j<=n){ j=2*j; } i=i/2; }"},
+      {"no": 3, "topics": [202], "text": "Byte machine, A[-1..m, 2..n], each element 3 bytes. A[3,5] is at 180 and A[5,3] is at 138. (a) Find the address of A[-1,2] (b) Find m."},
+      {"no": 4, "topics": [105], "text": "Order in increasing order (log base 2): 1.001^n, n^(0.001n), 2^(log n), n!, n log n"},
+      {"no": 5, "topics": [107], "text": "Time complexity of T(n): T(2)=1; T(n)=T(n/2)+log n for n>2"},
+      {"no": 6, "topics": [107], "text": "Time complexity of T(n): T(2)=2; T(n)=2T(n/2)+n for n=2^k, k>1"},
+      {"no": 7, "topics": [107, 102], "text": "Fibonacci: a0=0, a1=1, an=a(n-1)+a(n-2) for n≥2. Solve the recurrence for an."},
+      {"no": 8, "topics": [502, 301], "text": "How many different binary trees are there with n nodes (Catalan number)? Why?"},
+      {"no": 9, "topics": [101], "text": "What is the result of the C program? f(x,y,z) returns the minimum of x, y, z using ?: ; j = f(1,2,3). (a) 1 (b) 2 (c) 3 (d) 6"},
+      {"no": 10, "topics": [102], "text": "Tower of Hanoi: give an algorithm and the number of steps to move n disks from peg A to peg C using peg B."},
+      {"no": 11, "topics": [105], "text": "Order by growth rate: N, sqrt(N), N^1.5, N^2, N log N, N log(log N), N log(N^2), N(log N)^2, 2^N, N^3, 3^N"},
+      {"no": 12, "topics": [102], "text": "Write a recursive algorithm to find the greatest common divisor (GCD) of two positive integers."}
+     ]},
+    {"file": "112_期中考.pdf", "title": "112 期中考", "year": 112, "kind": "期中考", "header_note": "試卷抬頭印的是「109 年第一學期」，應是沿用舊抬頭",
+     "questions": [
+      {"no": 1, "topics": [105], "text": "Order in increasing order (log base 2): 1.001^n, n^n, 2^(log n), n^2 log n, log n (15%)", "answer": "n^n > 1.001^n > n^2 log n > 2^(log n) > log n"},
+      {"no": 2, "topics": [304], "text": "Convert A*B+C*D-E+F/G-H to prefix (10%) and postfix (10%).", "answer": "Prefix: -+-+*AB*CDE/FGH；Postfix: AB*CD*+E-FG/+H-"},
+      {"no": 3, "topics": [507], "text": "Build the final min heap when 44, 62, 31, 5, 82, 49, 16, 7 are inserted in sequence. (15%)"},
+      {"no": 4, "topics": [107], "text": "What is the time complexity of the nested loops below? (n is a power of 2) (10%)"},
+      {"no": 5, "topics": [506], "text": "Construct a binary search tree for 21, 43, 17, 14, 59, 55, 25, 38, 47, 27. (15%)"},
+      {"no": 6, "topics": [404, 405], "text": "Draw the polynomial 7x^95 + 10x^50 + 5x^7 + 6 by circularly linked list. (10%)"},
+      {"no": 7, "topics": [102], "text": "Write a recursive function to compute Fibonacci Fn (F1=1, F2=1, Fn=Fn-1+Fn-2). (15%)", "answer": "int Fib(int n){ if(n==1||n==2) return 1; return Fib(n-1)+Fib(n-2); }"}
+     ]},
+    {"file": "111_期中考.pdf", "title": "111 期中考", "year": 111, "kind": "期中考",
+     "questions": [
+      {"no": 1, "topics": [105], "text": "Which statement is incorrect? (A) 5n²−6n=O(n²) (B) 10n^100+2^n=O(n^100) (C) 99n+1=O(n) (D) 100+5=O(1) (7%)", "answer": "B"},
+      {"no": 2, "topics": [107], "text": "For T(n)=4T(n/2)+n, T(n)=? (A) Θ(n) (B) Θ(n log n) (C) Θ(n²) (D) Θ(n² log n) (7%)", "answer": "C"},
+      {"no": 3, "topics": [105], "text": "Order in increasing order: 1.001^n, n^(0.001n), 2^(log n), n!, n log n (10%)", "answer": "n! > n^(0.001n) > 1.001^n > n log n > 2^(log n)"},
+      {"no": 4, "topics": [304], "text": "Convert A/B-C+D*E-A*C to prefix (8%) and postfix (8%).", "answer": "Prefix: -+-/ABC*DE*AC；Postfix: AB/C-DE*+AC*-"},
+      {"no": 5, "topics": [506], "text": "Construct a binary search tree for 21, 43, 17, 14, 59, 55, 25, 38, 47, 27. (20%)"},
+      {"no": 6, "topics": [107], "text": "What is the time complexity of the nested loops below? (n is a power of 2) (10%)"},
+      {"no": 7, "topics": [404, 405], "text": "Draw the polynomial 8y^100 + y^3 + 5 by circularly linked list. (10%)"},
+      {"no": 8, "topics": [102], "text": "f(1)=f(2)=1, f(n)=f(n−1)+f(n−2). Write a recursive C program to compute f(n). (10%)"},
+      {"no": 9, "topics": [102], "text": "Pascal's rule C(n,k)=C(n−1,k)+C(n−1,k−1): write a recursive function to compute the binomial coefficient. (10%)", "answer": "int Com(int n,int k){ if(n==1) return 1; else if(k==1) return n; else return Com(n-1,k)+Com(n-1,k-1); }"}
+     ]},
+    {"file": "112_期末考.pdf", "title": "112 期末考", "year": 112, "kind": "期末考", "only_pages": [1], "default_page": 1,
+     "header_note": "試卷抬頭印的是「109 年第一學期」；第 2–5 頁是學生答案卷（含姓名學號），沒有收進系統",
+     "questions": [
+      {"no": 1, "topics": [601], "text": "Which is the adjacency matrix representation of the given graph (vertices 0–4)? (5%)"},
+      {"no": 2, "topics": [304, 504], "text": "Evaluate the preorder expression + * + 3 4 − 1 2 − 3 / 4 2. (5%)"},
+      {"no": 3, "topics": [603], "text": "Find the minimum spanning tree of the graph (A–F): (1) Kruskal's algorithm (10%) (2) Prim's algorithm, initial vertex A (10%)"},
+      {"no": 4, "topics": [803], "text": "Insert keys 5, 28, 19, 15, 20, 33, 12, 17, 10 into a hash table of 9 slots with chaining, h(k)=k mod 9. (10%)"},
+      {"no": 5, "topics": [904, 506], "text": "Insert 17, 35, 23, 38, 26, 11, 33, 19, 9 in order and show (1) binary search tree (10%) (2) AVL tree (10%)"},
+      {"no": 6, "topics": [705, 702], "text": "Show how (1) heap sort (10%) and (2) quick sort (10%) work on 24, 76, 12, 41, 33, 5, 87, 80"},
+      {"no": 7, "topics": [507, 506], "text": "For 7, 80, 2, 62, 5, 31, 96, 29, 18, 17 build (1) a binary search tree (10%) (2) a max-heap (10%)"}
+     ]},
+    {"file": "111_期末考.pdf", "title": "111 期末考", "year": 111, "kind": "期末考",
+     "questions": [
+      {"no": 1, "topics": [801], "text": "Explain (a) collision (b) overflow (c) the difference between collision and overflow. (14%)"},
+      {"no": 2, "topics": [701, 703, 702, 704, 705], "text": "Give stability and time complexity (best/worst/average) of insertion sort, quick sort, merge sort, heap sort. (16%)"},
+      {"no": 3, "topics": [904, 906, 901], "text": "Insert 19, 32, 16, 22, 36, 17, 25, 11, 37, 7 in order and show (a) AVL tree (b) 2-3 tree (c) 2-3-4 tree (d) Min-Max heap (36%)"},
+      {"no": 4, "topics": [502], "text": "A tree has 1 node of degree 1, 2 nodes of degree 2, 3 nodes of degree 3, …, n nodes of degree n. How many leaf nodes? (10%)"},
+      {"no": 5, "topics": [703], "text": "Write the bubble sort algorithm and analyze its worst-case and best-case time complexity. (10%)"},
+      {"no": 6, "topics": [603], "text": "Find the minimum spanning tree of the graph using (1) Kruskal's algorithm (2) Prim's algorithm starting at A. (20%)"}
+     ]},
+    {"file": "109_期末考.pdf", "title": "109 期末考", "year": 109, "kind": "期末考", "default_page": 1,
+     "header_note": "掃描檔上有前一位學生的手寫筆記，不是標準答案",
+     "questions": [
+      {"no": 1, "topics": [703, 702, 706], "text": "Trace sorting 3812 1600 4012 3934 1234 2724 3333 5432 1008 into ascending order using A. insertion sort B. quick sort C. radix sort"},
+      {"no": 2, "topics": [603, 601], "text": "For the weighted graph (A–F): A. find the adjacency matrix B. find the minimum cost spanning tree from A by Kruskal's or Prim's algorithm"},
+      {"no": 3, "topics": [904, 506], "text": "Insert 11, 15, 27, 22, 6, 19, 31, 37, 17, 25, 2, 33, 8 in order and show A. binary search tree B. AVL tree"},
+      {"no": 4, "topics": [502], "text": "How many different binary trees are there with n nodes? Why?"},
+      {"no": 5, "topics": [803], "text": "f(x)=x mod 11, buckets 0–10, one key per bucket; overflow by quadratic probing f(x), (f(x)+i²) mod 11, (f(x)−i²) mod 11. Insert 10, 100, 32, 45, 126, 3, 24, 200, 53 and show the final table."}
+     ]},
+    {"file": "112_小考1.pdf", "title": "112 第一次小考", "year": 112, "kind": "小考1", "header_note": "試卷抬頭印的是「109 年第一學期」",
+     "questions": [
+      {"no": 1, "topics": [105], "text": "Ordering by asymptotic growth rates: (a) log(n!) (b) 4^log(n) (c) (n-1)! (d) n·2^n (e) (log n)^log n (10%)", "answer": "(a) < (b) < (e) < (d) < (c)"},
+      {"no": 2, "topics": [105], "text": "Order in increasing order: 1.001^n, n^(0.001n), 2^(log n), n!, n log n (10%)", "answer": "n! > n^(0.001n) > 1.001^n > n log n > 2^(log n)"},
+      {"no": 3, "topics": [107], "text": "Time complexity of T(n): T(2)=1; T(n)=T(n/2)+log n (10%)", "answer": "O((log n)²)"},
+      {"no": 4, "topics": [107], "text": "Time complexity of T(n): T(2)=2; T(n)=2T(n/2)+n, n=2^k (10%)", "answer": "O(n log n)"},
+      {"no": 5, "topics": [202], "text": "Byte machine, A[-1~m, 2~n], 3 bytes each; A[3,5] at 180, A[5,3] at 138. (a) address of A[-1,2] (b) m (20%)", "answer": "(a) 96 (b) 6"},
+      {"no": 6, "topics": [404], "text": "Draw the polynomial a = 8y^100 + y^3 + 5 by linked list. (10%)"},
+      {"no": 7, "topics": [102], "text": "Write a recursive algorithm for the GCD of two positive integers. (15%)", "answer": "int gcd(int x,int y){ if(y==0) return x; else return gcd(y, x%y); }"},
+      {"no": 8, "topics": [406], "text": "Write a C function to invert a singly linked list pointed by p (define the node type first). (15%)", "answer": "用 q、r 兩個指標：while(p){ r=q; q=p; p=p->link; q->link=r; } return q;"}
+     ]},
+    {"file": "111_小考1.pdf", "title": "111 第一次小考", "year": 111, "kind": "小考1", "header_note": "試卷抬頭印的是「108 學年度」",
+     "questions": [
+      {"no": 1, "topics": [107], "text": "Derive the Big-O of six program segments, e.g. for(i<N) for(j<i*i) for(z<j) K++;", "answer": "(1) O(N) (2) O(N²) (3) O(N⁵)"},
+      {"no": 2, "topics": [107], "text": "Give a tight bound Θ: (1) T(n)=3T(n/5)+n lg n (2) T(0)=0, T(1)=1, T(n)=5T(n−1)−6T(n−2)", "answer": "(1) Θ(n lg n) (2) T(n)=3ⁿ−2ⁿ"},
+      {"no": 3, "topics": [204], "text": "An n×n lower triangular matrix mapped into a 1-D array: how many elements are needed?", "answer": "n(n+1)/2"},
+      {"no": 4, "topics": [404, 405], "text": "Draw the polynomial 3y^8 + 2y^5 + 1 by circularly linked list."},
+      {"no": 5, "topics": [504, 304], "text": "For the prefix expression +*-ABC*/DE*+FGH, draw the binary expression tree."}
+     ]},
+    {"file": "110_小考1.pdf", "title": "110 第一次小考", "year": 110, "kind": "小考1", "default_page": 1,
+     "questions": [
+      {"no": 1, "topics": [105], "text": "Ordering by asymptotic growth rates: (a) log(n!) (b) 4^log(n) (c) (n-1)! (d) n·2^n (e) (log n)^log n (10%)"},
+      {"no": 2, "topics": [105], "text": "Order in increasing order: 1.001^n, n^(0.001n), 2^(log n), n!, n log n (10%)"},
+      {"no": 3, "topics": [107], "text": "Time complexity of T(n): T(2)=1; T(n)=T(n/2)+log n (10%)"},
+      {"no": 4, "topics": [107], "text": "Time complexity of T(n): T(2)=2; T(n)=2T(n/2)+n, n=2^k (10%)"},
+      {"no": 5, "topics": [107, 102], "text": "Fibonacci a0=0, a1=1, an=a(n−1)+a(n−2): solve the recurrence for an. (10%)"},
+      {"no": 6, "topics": [301], "text": "Write procedures Push(s) and Pop(s) for a stack. (15%)"},
+      {"no": 7, "topics": [202], "text": "Byte machine, A[-1..m, 2..n], 3 bytes each; A[3,5] at 180, A[5,3] at 138. (a) address of A[-1,2] (b) m (20%)"},
+      {"no": 8, "topics": [406], "text": "Write a C function to invert a singly linked list pointed by p. (15%)"}
+     ]},
+    {"file": "112_小考2.pdf", "title": "112 第二次小考", "year": 112, "kind": "小考2", "header_note": "試卷抬頭印的是「109 年第一學期」",
+     "questions": [
+      {"no": 1, "topics": [601], "text": "Which of the following is (are) planar graph(s)? (A)–(E) (10%)", "answer": "(A)(B)(D)(E)"},
+      {"no": 2, "topics": [602], "text": "For the undirected graph: (1) depth-first spanning tree from node 0 (2) breadth-first spanning tree from node 0 (smaller number first). (20%)"},
+      {"no": 3, "topics": [603], "text": "Gene regulation network g0–g6 with weights: find a subnetwork using a minimum spanning tree. (20%)"},
+      {"no": 4, "topics": [704, 702], "text": "F = (30, 9, 87, 6, 73, 17, 66, 20, 48, 25): (1) merge sort (2) quick sort in ascending order. (20%)"},
+      {"no": 5, "topics": [502], "text": "(a) Minimum height of a binary tree with n nodes? (b) Height of a complete binary tree with n! leaves? (20%)", "answer": "(a) ⌈log(n+1)⌉ (b) ⌈log n!⌉ + 1"},
+      {"no": 6, "topics": [507], "text": "Minimum and maximum numbers of nodes in a heap of height h? (10%)", "answer": "最少 2^(h−1)，最多 2^h − 1"}
+     ]},
+    {"file": "111_小考2.pdf", "title": "111 第二次小考", "year": 111, "kind": "小考2", "default_page": 1, "header_note": "試卷抬頭印的是「108 年第一學期」",
+     "questions": [
+      {"no": 1, "topics": [601], "text": "Which of the following is (are) planar graph(s)? (A)–(E) (10%)"},
+      {"no": 2, "topics": [602], "text": "For the undirected graph: (1) depth-first spanning tree from node 0 (2) breadth-first spanning tree from node 0. (20%)"},
+      {"no": 3, "topics": [603], "text": "Gene regulation network g0–g6: find a subnetwork using a minimum spanning tree. (20%)"},
+      {"no": 4, "topics": [704, 702], "text": "F = (30, 9, 87, 6, 73, 17, 66, 20, 48, 25): (1) merge sort (2) quick sort in ascending order. (20%)"},
+      {"no": 5, "topics": [703, 702], "text": "Describe sorting 8, 3, 2, 4, 9, 7, 1 in ascending order using (1) bubble sort (2) quicksort. (20%)"},
+      {"no": 6, "topics": [701], "text": "Worst-case running time of bubble sort, insertion sort, merge sort, heap sort, quicksort. (10%)"}
+     ]},
+    {"file": "109_小考2.pdf", "title": "109 第二次小考", "year": 109, "kind": "小考2",
+     "header_note": "複選題；掃描檔上有前一位學生的手寫作答，不是標準答案",
+     "questions": [
+      {"no": 1, "page": 1, "topics": [502, 506], "text": "Which statement(s) is correct for a tree? (deleted node must be a leaf / BST height difference ≤ 1 / new node in a binary tree is always a leaf / two children ⇒ binary tree)"},
+      {"no": 2, "page": 1, "topics": [301], "text": "Which name(s) relate to stacks? (A) FIFO lists (B) LIFO list (C) Piles (D) Push-down lists"},
+      {"no": 3, "page": 1, "topics": [707], "text": "Which is a limitation of the binary search algorithm?"},
+      {"no": 4, "page": 1, "topics": [803, 801], "text": "Which statement(s) is correct for hashing? (fast searching / chaining / deletion in linear probing / linear probing resolves collisions)"},
+      {"no": 5, "page": 1, "topics": [904], "text": "Which statement(s) is correct for an AVL tree? (preorder sorted / LL symmetric to RR / LR moves a node up 2 levels / level difference ≤ 1)"},
+      {"no": 6, "page": 1, "topics": [906], "text": "Which statement(s) is correct for a B tree? (data in external nodes / leaves on same level / data nodes linked / insert into external nodes)"},
+      {"no": 7, "page": 2, "topics": [907, 506], "text": "Which statement(s) is correct for an optimal binary search tree?"},
+      {"no": 8, "page": 2, "topics": [505], "text": "Which statement(s) is correct for a right in-threaded binary tree?"},
+      {"no": 9, "page": 2, "topics": [703], "text": "Bubble sort on 2, 4, 1, 6, 5, 3 (nondecreasing): which intermediate sequence is impossible?"},
+      {"no": 10, "page": 2, "topics": [506], "text": "Build a BST for 9, 4, 8, 7, 10, 15, 14, 3, 2 (root on level 1). Which statements are correct?"},
+      {"no": 11, "page": 2, "topics": [406], "text": "Which statement(s) is correct for a general list? (reference count method)"},
+      {"no": 12, "page": 2, "topics": [503], "text": "Which of the following is a pre-order traversal?"},
+      {"no": 13, "page": 2, "topics": [701], "text": "Which sorting algorithm(s) is a stable sorting method? (A) heap (B) quick (C) merge (D) radix"},
+      {"no": 14, "page": 2, "topics": [701], "text": "Which sorting algorithm(s) has time complexity O(n log n) in the worst case? (A) heap (B) quick (C) merge (D) insertion"}
+     ]}
+  ],
+  "banks": [
+    {"file": "題庫_第6章_Graph.pdf", "title": "分類題庫 第6章 Graph", "chapter": 6},
+    {"file": "題庫_第7章_Sorting.pdf", "title": "分類題庫 第7章 搜尋與排序", "chapter": 7}
+  ]
+}
