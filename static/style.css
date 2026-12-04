@@ -10,7 +10,7 @@
   font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, -apple-system, sans-serif;
   color: var(--ink);
 }
-* { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; background: var(--bg); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
 a { color: var(--brand); text-decoration: none; }
 button { font: inherit; color: inherit; }
@@ -180,7 +180,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .exam-row:last-child { border-bottom: 0; }
 .exam-row:hover .et { color: var(--brand); }
 .et { font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.clip { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 13px; color: var(--sub); margin-top: 2px; }
+.clip { display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 13px; color: var(--sub); margin-top: 2px; } 
 .lightbox { position: fixed; inset: 0; background: rgba(15, 22, 20, .92); z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; }
 .lightbox img { max-width: 100%; max-height: calc(100vh - 90px); background: #fff; border-radius: 6px; }
 .lightbox .tools { color: #dfe8e4; }
@@ -270,3 +270,22 @@ details.more[open] summary { margin-bottom: 10px; }
 .reader > *, .grid > * { min-width: 0; }
 @media (max-width: 860px) { .kbd, .kbd-hint { display: none !important; } .viewer { padding: 10px; } .tools .btn.hot, .tools .btn.okay { flex: 1; } }
 @media (max-width: 860px) { .reader .viewer { order: -1; } }
+
+/* ---------- 語言切換鈕 ---------- */
+.lang-btn {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.lang-btn:hover {
+  background: var(--surface-2);
+  border-color: var(--brand);
+  color: var(--brand-ink);
+}
+
+

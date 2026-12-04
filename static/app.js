@@ -37,18 +37,527 @@ let ME = null;
 const S = { exams: null, attempts: {}, chapters: null, days: 7 };
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem("kw_" + k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem("kw_" + k, JSON.stringify(v)); } catch (e) { } } };
 
+// ===================== 多語系（繁中 / English）=====================
+let LANG = store.get("lang", "zh");
+const I18N = {
+  zh: {
+    app_name: "課問 KeWen",
+    role_student_sub: "資料結構",
+    role_teacher_sub: "教師端",
+    student: "學生",
+    teacher: "老師",
+    teacher_acc: "教師帳號",
+    friend: "同學",
+    guest: "訪客",
+    login: "登入",
+    login_hint: "第一次使用直接輸入學號就能開始，不用註冊。",
+    student_no: "學號",
+    student_no_ph: "例如 S1154001",
+    name_opt: "姓名（選填）",
+    name_ph: "顯示在首頁",
+    start_use: "開始使用",
+    demo_acc: "先用示範帳號看看",
+    teacher_pw: "教師密碼",
+    login_teacher: "登入教師端",
+    default_pw_hint: "第一次使用的預設密碼是 <b>teacher</b>，登入後請到「設定」修改。",
+    logging_in: "登入中…",
+    logout: "登出",
+    search_ph: "搜尋講義與考題，例如「AVL 旋轉」「合併排序」",
+    nav_home: "首頁",
+    nav_practice: "考古題練習",
+    nav_exams: "歷屆題庫",
+    nav_chapters: "全部章節",
+    nav_dash: "卡關總覽",
+    nav_students: "學生",
+    nav_points: "重點管理",
+    nav_lectures: "講義",
+    nav_bank: "題庫",
+    nav_settings: "設定",
+    morning: "早安",
+    afternoon: "午安",
+    evening: "晚安",
+    home_lead: "從考過最多次的主題開始，讀完講義再做考古題。",
+    pages_read: "頁已讀",
+    minutes: "分鐘",
+    know_exams: "考古題會了",
+    continue_read: "繼續閱讀",
+    today_tip: "今天的建議",
+    focus_topics: "考前重點主題",
+    all_chapters: "全部章節",
+    close: "關閉",
+    show_ans: "看解答",
+    know: "會了",
+    dont_know: "不會",
+    err_connect: "連不到伺服器，請確認「啟動.bat」的視窗還開著",
+    err_relogin: "請重新登入",
+    err_generic: "發生錯誤",
+    err_load_title: "無法載入",
+    retry: "重試",
+    hero_title: "考前知道讀哪裡，<br>老師知道大家卡在哪。",
+    hero_tag: "資料結構講義重點、歷屆考題定位與學習卡關分析",
+    hero_b1: "9 章講義依主題整理，每個主題都有重點與考過的題目",
+    hero_b2: "155 題考古題可直接練習，標記會與不會",
+    hero_b3: "老師即時看到哪個主題最多人卡住",
+    hero_school: "國立彰化師範大學 資訊工程學系 專題",
+    src_course_full: "本課程考古題",
+    src_slides_full: "研究所（講義內）",
+    src_bank_full: "研究所（題庫）",
+    src_course_short: "本課程",
+    src_grad_short: "研究所",
+    exam_course_title: "{title} 第 {no} 題",
+    exam_bank_title: "{title}・{no}",
+    exam_slides_title: "{title}（講義 p.{page}）",
+    img_first_msg: "這題以公式為主，文字擷取不完整，請看原始頁面。",
+    no_ans_course: "老師沒有提供這題的解答，可以看下方的相似題詳解。",
+    no_ans_other: "這題沒有附解答。",
+    similar_course: "出題來源與相似題",
+    similar_other: "本課程考過類似的題目",
+    similarity_pct: "相似度 {pct}%",
+    orig_slides: "講義原頁",
+    orig_exam: "原始試卷",
+    jump_page: "到講義第 {page} 頁",
+    practice_topic: "練習這個主題",
+    toast_cleared: "已取消標記",
+    toast_know: "標記為會了",
+    toast_dont_know: "標記為不會，之後可以在練習模式複習",
+    focus_weak: "需加強",
+    focus_todo: "還沒讀",
+    focus_doing: "進行中",
+    focus_done: "完成",
+    chapter_unit: "第 {ch} 章",
+    topic_unit: "{topic}",
+    page_unit: "第 {page} 頁",
+    continue_page: "從第 {page} 頁繼續",
+    not_started_title: "還沒開始讀",
+    not_started_desc: "建議從「{name}」開始，它是本課程考最多次的主題之一。",
+    start_chapter: "開始讀第 {ch} 章",
+    tested_n: "本課程考過 {n} 題",
+    tested_short: "考過 {n} 題",
+    tip_weak: "你有 {n} 題標記不會，先回講義看重點再練一次。",
+    tip_todo: "還沒讀過這個主題，先看講義再試著練習考古題。",
+    tip_doing: "繼續把這個主題的考古題練完。",
+    all_done: "都完成了，做得好！",
+    read_slides: "讀講義",
+    practice_n: "練習 {n} 題",
+    practice_btn: "練習",
+    focus_hint: "依本課程考過的題數排序，需加強的在前",
+    topic_progress: "第 {ch} 章・讀了 {seen}/{pages} 頁・練習 會 {know}{dk}",
+    topic_dk_part: "、不會 {n}",
+    crowd_title: "大家最常卡在這裡",
+    crowd_hint: "匿名統計，至少 {k} 人才顯示",
+    stuck_people: "{n} 人卡住",
+    no_course_exams: "本課程沒考過",
+    grad_short_n: "研究所 {n}",
+    seen_pages_n: "已讀 {seen}/{pages} 頁",
+    pages_topics_n: "{pages} 頁・{topics} 個主題",
+    no_slides_only_exams: "沒有講義，只有考題與重點",
+    chapters_lead: "講義依主題整理；紅色標籤是本課程歷屆考卷考過的題數。",
+    back_btn: "返回",
+    view_stuck_pages: "看卡住的頁",
+    points_heading: "重點",
+    exams_count_heading: "考題（{n}）",
+    no_chapter_exams: "這一章沒有考題。",
+    no_points_topic: "這個主題還沒有整理重點。",
+    teacher_added: "老師補充",
+    no_topic_exams: "這個主題目前沒有收錄考題。",
+    course_exams_n: "本課程考過 {n} 題",
+    grad_exams_n: "研究所考題 {n} 題",
+    n_q_short: "{n}題",
+    extra_exam_topics: "延伸考題主題",
+    slide_alt: "第 {page} 頁投影片",
+    slide_zoom_title: "點擊放大",
+    prev_page_aria: "上一頁",
+    page_counter: "第 {page} 頁（{cur}/{total}）",
+    next_page_aria: "下一頁",
+    marked_stuck: "已標記看不懂",
+    mark_stuck: "看不懂",
+    marked_ok: "已懂",
+    mark_ok: "懂了",
+    zoom_btn: "放大",
+    strip_title: "第 {page} 頁{stuck}{exam}",
+    strip_stuck: "・看不懂",
+    strip_exam: "・有考題",
+    tab_points: "重點",
+    tab_exams: "相關考題（{n}）",
+    cur_topic_label: "目前主題",
+    practice_topic_n: "練習這個主題（{n} 題）",
+    no_page_exams: "這一頁沒有直接對應的考題。",
+    toast_unstuck: "已取消「看不懂」標記",
+    toast_stuck: "已標記「看不懂」，老師會在統計中看到匿名卡關",
+    toast_ok: "已標記「懂了」",
+    toast_ok_cancel: "已取消標記",
+    no_chapter_stuck: "這一章目前沒有標記看不懂的頁面",
+    lb_img_alt: "第 {page} 頁放大",
+    lb_prev: "上一頁",
+    lb_page_label: "第 {page} 頁{topic}",
+    lb_next: "下一頁",
+    pmode_all: "全部本課程考古題（{n}）",
+    pmode_dont_know: "只練標記「不會」的",
+    pmode_unseen: "只練還沒做過的",
+    pmode_topic: "依主題練習",
+    select_topic_ph: "選擇主題…",
+    reshuffle_btn: "重新洗牌",
+    empty_pool_title: "這個條件下沒有題目",
+    empty_pool_desc: "可以切換其他練習範圍或重新洗牌。",
+    round_done: "本回合完成",
+    round_summary: "標記「會了」{know} 題、標記「不會」{dk} 題。",
+    retry_weak_n: "重練剛才不會的（{n}）",
+    practice_again: "再練一輪",
+    practice_lead: "先自己想一想再看解答，並誠實標記會或不會。",
+    progress_n: "進度 {cur} / {total}",
+    view_orig_page: "看原始試卷／頁面",
+    no_ans_hint: "這題沒有附解答，可參考相似題或回講義確認。",
+    exams_lead: "共 {n} 題（本課程與研究所考題），點擊任一題可看詳解與相似題。",
+    all_n: "全部（{n}）",
+    course_n: "本課程（{n}）",
+    bank_n: "研究所題庫（{n}）",
+    all_chapters_opt: "全部章節",
+    all_status_opt: "全部作答狀態",
+    filter_kw_ph: "篩選關鍵字…",
+    no_matching_exams: "沒有符合的考題",
+    no_matching_exams_desc: "試著調整來源、章節或關鍵字條件。",
+    search_heading: "搜尋「{q}」",
+    search_found_n: "找到 {n} 筆相關結果",
+    badge_slide: "講義",
+    search_page_label: "第 {ch} 章・第 {page} 頁{title}",
+    badge_topic: "主題",
+    search_topic_label: "第 {ch} 章・{name}",
+    no_search_title: "找不到相關內容",
+    no_search_desc: "換個關鍵字試試，例如「堆積」「最短路徑」「雜湊」。",
+    days_7: "近 7 天",
+    days_30: "近 30 天",
+    days_all: "全部",
+    dash_lead: "學生閱讀、卡關與考古題作答彙整（停留超過 {sec} 秒視為久停）",
+    export_csv: "匯出 CSV",
+    kpi_active: "活躍學生",
+    kpi_active_sub: "累計 {n} 位學生",
+    kpi_stuck: "標記看不懂",
+    kpi_stuck_sub: "{n} 位學生曾標記",
+    kpi_mins: "總閱讀時長",
+    kpi_mins_unit: "分鐘",
+    kpi_att: "練習作答數",
+    kpi_att_sub: "會了 {know}／不會 {dk}",
+    tips_heading: "教學提醒",
+    hot_topics_heading: "卡關指數最高的主題",
+    hot_topics_hint: "點擊主題列可看逐頁明細與補充重點",
+    th_ch_topic: "章／主題",
+    th_seen: "看過",
+    th_stuck: "看不懂",
+    th_long: "久停",
+    th_mins: "分鐘",
+    th_index: "卡關指數",
+    stuck_slides_heading: "最常被標記「看不懂」的投影片",
+    th_slide: "投影片",
+    th_avg_sec: "平均秒數",
+    slide_row_title: "第 {ch} 章・第 {page} 頁",
+    people_n: "{n} 人",
+    topic_idx_label: "卡關指數 {idx}",
+    open_slides_btn: "開啟講義",
+    per_page_heading: "逐頁狀況",
+    th_page_no: "頁碼",
+    th_avg_s: "平均秒",
+    add_note_heading: "新增老師補充重點",
+    add_note_ph: "輸入補充說明…",
+    add_btn: "新增",
+    toast_note_added: "已新增補充重點",
+    students_lead: "各學生閱讀頁數、累計時長與考古題自評狀況",
+    th_sno: "學號",
+    th_name: "姓名",
+    th_read_pages: "已讀頁數",
+    th_practice_kd: "練習（會／不會）",
+    th_last_seen: "最近活動",
+    points_lead: "檢視與新增各章節主題的重點提示",
+    n_points: "{n} 條重點",
+    del_btn_title: "刪除",
+    no_points_yet: "尚無重點",
+    add_point_ph: "新增重點…",
+    toast_deleted: "已刪除",
+    change_pw_heading: "修改教師密碼",
+    pw_rule: "至少 6 個字元{def}",
+    pw_default_tag: "（目前仍使用預設密碼）",
+    new_pw_ph: "輸入新密碼",
+    update_pw_btn: "更新密碼",
+    toast_pw_updated: "密碼已更新",
+    demo_heading: "示範資料",
+    demo_desc: "產生或清除測試用的學生閱讀與作答紀錄。",
+    mk_demo_btn: "產生示範資料",
+    clr_demo_btn: "清除示範資料",
+    toast_demo_mk: "已產生示範資料",
+    toast_demo_clr: "已清除示範資料",
+  },
+  en: {
+    app_name: "KeWen",
+    role_student_sub: "Data Structures",
+    role_teacher_sub: "Instructor",
+    student: "Student",
+    teacher: "Instructor",
+    teacher_acc: "Instructor Account",
+    friend: "Student",
+    guest: "Guest",
+    login: "Sign In",
+    login_hint: "First-time students can enter their student ID directly—no sign-up needed.",
+    student_no: "Student ID",
+    student_no_ph: "e.g. S1154001",
+    name_opt: "Name (optional)",
+    name_ph: "Shown on home",
+    start_use: "Get Started",
+    demo_acc: "Try Demo Student",
+    teacher_pw: "Instructor Password",
+    login_teacher: "Sign In as Instructor",
+    default_pw_hint: "Default password on first run is <b>teacher</b>; change it in Settings.",
+    logging_in: "Signing in…",
+    logout: "Sign Out",
+    search_ph: 'Search slides & exams, e.g. "AVL rotation", "merge sort"',
+    nav_home: "Home",
+    nav_practice: "Practice",
+    nav_exams: "Past Exams",
+    nav_chapters: "Chapters",
+    nav_dash: "Overview",
+    nav_students: "Students",
+    nav_points: "Key Points",
+    nav_lectures: "Slides",
+    nav_bank: "Question Bank",
+    nav_settings: "Settings",
+    morning: "Good morning",
+    afternoon: "Good afternoon",
+    evening: "Good evening",
+    home_lead: "Start with high-frequency topics, review the slides, then practice past exams.",
+    pages_read: "pages read",
+    minutes: "mins",
+    know_exams: "mastered",
+    continue_read: "Continue Reading",
+    today_tip: "Today's Pick",
+    focus_topics: "Priority Topics",
+    all_chapters: "All Chapters",
+    close: "Close",
+    show_ans: "Show Solution",
+    know: "Know",
+    dont_know: "Don't Know",
+    err_connect: "Cannot reach the server. Please make sure the server window is still open.",
+    err_relogin: "Please sign in again.",
+    err_generic: "Something went wrong.",
+    err_load_title: "Failed to load",
+    retry: "Retry",
+    hero_title: "Know where to study before exams,<br>and where students get stuck.",
+    hero_tag: "Data Structures slide key points, past exam mapping & struggle analytics",
+    hero_b1: "9 chapters organized by topic with key points and past exam questions",
+    hero_b2: "155 past exam questions to practice and mark Know or Don't Know",
+    hero_b3: "Real-time instructor view of which topics trip students up most",
+    hero_school: "National Changhua University of Education · CSIE Capstone",
+    src_course_full: "Course Past Exam",
+    src_slides_full: "Grad Exam (In Slides)",
+    src_bank_full: "Grad Exam (Bank)",
+    src_course_short: "Course",
+    src_grad_short: "Grad",
+    exam_course_title: "{title} · Q{no}",
+    exam_bank_title: "{title} · {no}",
+    exam_slides_title: "{title} (Slide p.{page})",
+    img_first_msg: "This question relies mainly on formulas and has incomplete extracted text. Please view the original page.",
+    no_ans_course: "No solution was provided for this question. Check similar questions below for details.",
+    no_ans_other: "No solution provided for this question.",
+    similar_course: "Source & Similar Questions",
+    similar_other: "Similar Questions in This Course",
+    similarity_pct: "{pct}% match",
+    orig_slides: "Original Slide",
+    orig_exam: "Original Exam Sheet",
+    jump_page: "Go to Slide p.{page}",
+    practice_topic: "Practice This Topic",
+    toast_cleared: "Mark cleared",
+    toast_know: "Marked as Know",
+    toast_dont_know: "Marked as Don't Know—review it anytime in Practice",
+    focus_weak: "Needs Work",
+    focus_todo: "Unread",
+    focus_doing: "In Progress",
+    focus_done: "Done",
+    chapter_unit: "Ch. {ch}",
+    topic_unit: "{topic}",
+    page_unit: "Page {page}",
+    continue_page: "Continue from Page {page}",
+    not_started_title: "Not started yet",
+    not_started_desc: 'Start with "{name}"—it is one of the most frequently tested topics in this course.',
+    start_chapter: "Start Chapter {ch}",
+    tested_n: "Ch. {ch} · {n} tested in course",
+    tested_short: "{n} tested",
+    tip_weak: "You marked {n} as Don't Know. Review the slide key points first, then try again.",
+    tip_todo: "You haven't read this topic yet. Check the slides first, then try past exams.",
+    tip_doing: "Keep going to finish the past exam questions for this topic.",
+    all_done: "All caught up—great job!",
+    read_slides: "Read Slides",
+    practice_n: "Practice {n}",
+    practice_btn: "Practice",
+    focus_hint: "Sorted by course exam frequency; needs-work topics first",
+    topic_progress: "Ch. {ch} · Read {seen}/{pages} pp · Practice Know {know}{dk}",
+    topic_dk_part: ", Don't Know {n}",
+    crowd_title: "Common Trouble Spots",
+    crowd_hint: "Anonymous stats; shown when at least {k} students are affected",
+    stuck_people: "{n} stuck",
+    no_course_exams: "Not tested in course",
+    grad_short_n: "Grad {n}",
+    seen_pages_n: "Read {seen}/{pages} pp",
+    pages_topics_n: "{pages} pp · {topics} topics",
+    no_slides_only_exams: "No slides—exam questions & key points only",
+    chapters_lead: "Slides grouped by topic; red badges show question counts from this course's past exams.",
+    back_btn: "Back",
+    view_stuck_pages: "Stuck Pages",
+    points_heading: "Key Points",
+    exams_count_heading: "Exams ({n})",
+    no_chapter_exams: "No exam questions in this chapter.",
+    no_points_topic: "No key points summarized for this topic yet.",
+    teacher_added: "Instructor Note",
+    no_topic_exams: "No exam questions mapped to this topic yet.",
+    course_exams_n: "{n} tested in this course",
+    grad_exams_n: "{n} graduate exam questions",
+    n_q_short: "{n}Q",
+    extra_exam_topics: "Additional Exam Topics",
+    slide_alt: "Slide page {page}",
+    slide_zoom_title: "Click to zoom",
+    prev_page_aria: "Previous page",
+    page_counter: "Page {page} ({cur}/{total})",
+    next_page_aria: "Next page",
+    marked_stuck: "Marked Stuck",
+    mark_stuck: "Stuck",
+    marked_ok: "Understood",
+    mark_ok: "Got It",
+    zoom_btn: "Zoom",
+    strip_title: "Page {page}{stuck}{exam}",
+    strip_stuck: " · Stuck",
+    strip_exam: " · Has Exam",
+    tab_points: "Key Points",
+    tab_exams: "Related Exams ({n})",
+    cur_topic_label: "Current Topic",
+    practice_topic_n: "Practice This Topic ({n})",
+    no_page_exams: "No exam questions directly linked to this page.",
+    toast_unstuck: "Removed Stuck mark",
+    toast_stuck: "Marked as Stuck—shown anonymously in instructor analytics",
+    toast_ok: "Marked as Understood",
+    toast_ok_cancel: "Mark cleared",
+    no_chapter_stuck: "No pages marked Stuck in this chapter",
+    lb_img_alt: "Page {page} zoomed",
+    lb_prev: "Previous",
+    lb_page_label: "Page {page}{topic}",
+    lb_next: "Next",
+    pmode_all: "All Course Exams ({n})",
+    pmode_dont_know: "Don't Know Only",
+    pmode_unseen: "Unattempted Only",
+    pmode_topic: "By Topic",
+    select_topic_ph: "Select a topic…",
+    reshuffle_btn: "Shuffle",
+    empty_pool_title: "No questions match this filter",
+    empty_pool_desc: "Try another practice filter or shuffle again.",
+    round_done: "Round Complete",
+    round_summary: "Marked Know: {know}, Don't Know: {dk}.",
+    retry_weak_n: "Retry Don't Know ({n})",
+    practice_again: "Practice Again",
+    practice_lead: "Think it through before viewing the solution, and mark honestly.",
+    progress_n: "Progress {cur} / {total}",
+    view_orig_page: "View Original Sheet / Page",
+    no_ans_hint: "No solution attached; check similar questions or review the slides.",
+    exams_lead: "{n} questions total (course & graduate exams). Click any item for solutions & similar questions.",
+    all_n: "All ({n})",
+    course_n: "Course ({n})",
+    bank_n: "Grad Bank ({n})",
+    all_chapters_opt: "All Chapters",
+    all_status_opt: "All Statuses",
+    filter_kw_ph: "Filter keyword…",
+    no_matching_exams: "No matching exam questions",
+    no_matching_exams_desc: "Try adjusting the source, chapter, or keyword filter.",
+    search_heading: 'Search "{q}"',
+    search_found_n: "{n} matching results",
+    badge_slide: "Slide",
+    search_page_label: "Ch. {ch} · Page {page}{title}",
+    badge_topic: "Topic",
+    search_topic_label: "Ch. {ch} · {name}",
+    no_search_title: "No results found",
+    no_search_desc: 'Try another keyword, such as "heap", "shortest path", or "hashing".',
+    days_7: "Last 7 Days",
+    days_30: "Last 30 Days",
+    days_all: "All Time",
+    dash_lead: "Reading, struggle, and practice summary (dwell > {sec}s counts as long dwell)",
+    export_csv: "Export CSV",
+    kpi_active: "Active Students",
+    kpi_active_sub: "{n} total students",
+    kpi_stuck: "Stuck Marks",
+    kpi_stuck_sub: "{n} students marked",
+    kpi_mins: "Total Study Time",
+    kpi_mins_unit: "mins",
+    kpi_att: "Practice Attempts",
+    kpi_att_sub: "Know {know} / Don't Know {dk}",
+    tips_heading: "Teaching Alerts",
+    hot_topics_heading: "Highest Struggle Index Topics",
+    hot_topics_hint: "Click a row for page-by-page breakdown & key points",
+    th_ch_topic: "Chapter / Topic",
+    th_seen: "Seen",
+    th_stuck: "Stuck",
+    th_long: "Long Dwell",
+    th_mins: "Mins",
+    th_index: "Struggle Index",
+    stuck_slides_heading: "Most Frequently Marked Stuck Slides",
+    th_slide: "Slide",
+    th_avg_sec: "Avg Sec",
+    slide_row_title: "Ch. {ch} · Page {page}",
+    people_n: "{n}",
+    topic_idx_label: "Struggle Index {idx}",
+    open_slides_btn: "Open Slides",
+    per_page_heading: "Page Breakdown",
+    th_page_no: "Page",
+    th_avg_s: "Avg s",
+    add_note_heading: "Add Instructor Key Point",
+    add_note_ph: "Enter supplementary note…",
+    add_btn: "Add",
+    toast_note_added: "Key point added",
+    students_lead: "Pages read, study minutes, and self-assessment per student",
+    th_sno: "Student ID",
+    th_name: "Name",
+    th_read_pages: "Pages Read",
+    th_practice_kd: "Practice (Know / Don't Know)",
+    th_last_seen: "Last Active",
+    points_lead: "View and add key points for each chapter and topic",
+    n_points: "{n} points",
+    del_btn_title: "Delete",
+    no_points_yet: "No key points yet",
+    add_point_ph: "Add a key point…",
+    toast_deleted: "Deleted",
+    change_pw_heading: "Change Instructor Password",
+    pw_rule: "At least 6 characters{def}",
+    pw_default_tag: " (still using default password)",
+    new_pw_ph: "Enter new password",
+    update_pw_btn: "Update Password",
+    toast_pw_updated: "Password updated",
+    demo_heading: "Demo Data",
+    demo_desc: "Generate or clear sample student reading and practice records.",
+    mk_demo_btn: "Generate Demo Data",
+    clr_demo_btn: "Clear Demo Data",
+    toast_demo_mk: "Demo data generated",
+    toast_demo_clr: "Demo data cleared",
+  },
+};
+const t = (k, vars = {}) => {
+  const dict = I18N[LANG] || I18N.zh;
+  let s = dict[k] ?? I18N.zh[k] ?? k;
+  for (const [ak, av] of Object.entries(vars)) s = s.replaceAll(`{${ak}}`, av);
+  return s;
+};
+function toggleLang() {
+  LANG = LANG === "zh" ? "en" : "zh";
+  store.set("lang", LANG);
+  document.documentElement.lang = LANG === "zh" ? "zh-Hant" : "en";
+  $("#root").innerHTML = "";
+  route();
+}
+const langBtnHtml = () => `<button type="button" class="lang-btn" id="langToggle" title="Switch language / 切換語言">${LANG === "zh" ? "EN" : "中文"}</button>`;
+
 async function api(path, body) {
   const opt = { headers: { "X-Token": TOKEN || "" } };
   if (body !== undefined) { opt.method = "POST"; opt.body = JSON.stringify(body); opt.headers["Content-Type"] = "application/json"; }
   let r;
-  try { r = await fetch(path, opt); } catch (e) { throw new Error("連不到伺服器，請確認「啟動.bat」的視窗還開著"); }
+  try { r = await fetch(path, opt); } catch (e) { throw new Error(t("err_connect")); }
   const j = await r.json().catch(() => ({}));
-  if (r.status === 401 && path !== "/api/login") { setToken(null); ME = null; go("/login"); throw new Error("請重新登入"); }
-  if (!r.ok) throw new Error(j.error || "發生錯誤");
+  if (r.status === 401 && path !== "/api/login") { setToken(null); ME = null; go("/login"); throw new Error(t("err_relogin")); }
+  if (!r.ok) throw new Error(j.error || t("err_generic"));
   return j;
 }
-function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2200); }
-function setToken(t) { TOKEN = t; try { t ? localStorage.setItem("kw_token", t) : localStorage.removeItem("kw_token"); } catch (e) { } }
+function toast(msg) { const el = $("#toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(el._h); el._h = setTimeout(() => el.classList.remove("show"), 2200); }
+function setToken(tok) { TOKEN = tok; try { tok ? localStorage.setItem("kw_token", tok) : localStorage.removeItem("kw_token"); } catch (e) { } }
 async function loadExams(force) {
   if (!S.exams || force) S.exams = (await api("/api/exams")).exams;
   if (ME && ME.role === "student") S.attempts = (await api("/api/attempts")).attempts;
@@ -73,7 +582,6 @@ const tracker = {
     try { await api("/api/events", { events }); } catch (e) { this.queue.unshift(...events); }
   },
 };
-// 只有「頁面在前景」而且「2 分鐘內有操作」才累計停留時間
 setInterval(() => { if (tracker.page && document.visibilityState === "visible" && Date.now() - tracker.lastAct < 120000) tracker.acc += 1; }, 1000);
 setInterval(() => { if (tracker.page && tracker.acc >= 30) { const p = tracker.page; tracker.stop(); tracker.page = p; } tracker.flush(); }, 15000);
 ["mousemove", "keydown", "scroll", "touchstart", "click"].forEach(ev => addEventListener(ev, () => tracker.lastAct = Date.now(), { passive: true }));
@@ -105,7 +613,7 @@ async function route() {
     t: () => ({ dash: viewDash, students: viewStudents, points: viewPoints, settings: viewSettings }[parts[1]] || viewDash)(page),
   };
   try { await (views[parts[0]] || views.home)(); }
-  catch (e) { page.innerHTML = `<div class="empty">${ic("help")}<h3>無法載入</h3><p>${esc(e.message)}</p><button class="btn" onclick="route()">重試</button></div>`; }
+  catch (e) { page.innerHTML = `<div class="empty">${ic("help")}<h3>${esc(t("err_load_title"))}</h3><p>${esc(e.message)}</p><button class="btn" onclick="route()">${esc(t("retry"))}</button></div>`; }
 }
 addEventListener("hashchange", route);
 addEventListener("keydown", e => {
@@ -116,29 +624,30 @@ addEventListener("keydown", e => {
 });
 
 // ===================== 外框 =====================
-const NAV = {
-  student: [["/home", "home", "首頁"], ["/practice", "target", "考古題練習"], ["/exams", "list", "歷屆題庫"], ["/chapters", "book", "全部章節"]],
-  teacher: [["/t/dash", "chart", "卡關總覽"], ["/t/students", "users", "學生"], ["/t/points", "edit", "重點管理"], ["/chapters", "book", "講義"], ["/exams", "list", "題庫"], ["/t/settings", "gear", "設定"]],
-};
+const getNav = () => ({
+  student: [["/home", "home", t("nav_home")], ["/practice", "target", t("nav_practice")], ["/exams", "list", t("nav_exams")], ["/chapters", "book", t("nav_chapters")]],
+  teacher: [["/t/dash", "chart", t("nav_dash")], ["/t/students", "users", t("nav_students")], ["/t/points", "edit", t("nav_points")], ["/chapters", "book", t("nav_lectures")], ["/exams", "list", t("nav_bank")], ["/t/settings", "gear", t("nav_settings")]],
+});
 function renderShell(parts) {
   const cur = "/" + parts.join("/");
-  const items = NAV[ME.role];
+  const items = getNav()[ME.role];
   const isOn = p => cur === p || (p === "/chapters" && parts[0] === "chapter") || (p === "/home" && parts[0] === "home");
   if (!$("#page")) {
-    const initial = ME.role === "teacher" ? "師" : (ME.name ? ME.name.slice(0, 1) : "學");
+    const initial = ME.role === "teacher" ? (LANG === "en" ? "T" : "師") : (ME.name ? ME.name.slice(0, 1) : (LANG === "en" ? "S" : "學"));
     $("#root").innerHTML = `
     <div class="shell">
       <aside class="side">
-        <div class="brand" data-go="${items[0][0]}"><span class="mark">課</span><span>課問 KeWen<small>${ME.role === "teacher" ? "教師端" : "資料結構"}</small></span></div>
+        <div class="brand" data-go="${items[0][0]}"><span class="mark">課</span><span>${esc(t("app_name"))}<small>${ME.role === "teacher" ? esc(t("role_teacher_sub")) : esc(t("role_student_sub"))}</small></span></div>
         <div id="nav"></div>
         <div class="grow"></div>
-        <div class="me"><span class="avatar">${esc(initial)}</span><span class="who"><b>${ME.role === "teacher" ? "老師" : esc(ME.name || "同學")}</b><span>${ME.role === "teacher" ? "教師帳號" : esc(ME.student_no)}</span></span>
-          <button class="btn ghost iconbtn" id="logout" title="登出" aria-label="登出">${ic("logout")}</button></div>
+        <div class="me"><span class="avatar">${esc(initial)}</span><span class="who"><b>${ME.role === "teacher" ? esc(t("teacher")) : esc(ME.name || t("friend"))}</b><span>${ME.role === "teacher" ? esc(t("teacher_acc")) : esc(ME.student_no)}</span></span>
+          <button class="btn ghost iconbtn" id="logout" title="${esc(t("logout"))}" aria-label="${esc(t("logout"))}">${ic("logout")}</button></div>
       </aside>
       <div class="main">
-        <div class="mobile-bar"><div class="brand" data-go="${items[0][0]}"><span class="mark">課</span>課問 KeWen</div><div class="spacer"></div><button class="btn ghost iconbtn" id="logout2" aria-label="登出">${ic("logout")}</button></div>
+        <div class="mobile-bar"><div class="brand" data-go="${items[0][0]}"><span class="mark">課</span>${esc(t("app_name"))}</div><div class="spacer"></div>${langBtnHtml()}<button class="btn ghost iconbtn" id="logout2" aria-label="${esc(t("logout"))}">${ic("logout")}</button></div>
         <div class="topbar" id="topbar">
-          <form class="searchbox" id="sf" role="search">${ic("search", "sm")}<input id="q" placeholder="搜尋講義與考題，例如「AVL 旋轉」「合併排序」" autocomplete="off"><span class="kbd">/</span></form>
+          <form class="searchbox" id="sf" role="search">${ic("search", "sm")}<input id="q" placeholder="${esc(t("search_ph"))}" autocomplete="off"><span class="kbd">/</span></form>
+          ${langBtnHtml()}
         </div>
         <div class="page" id="page"></div>
       </div>
@@ -146,11 +655,12 @@ function renderShell(parts) {
     </div>`;
     $$("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
     $("#logout").onclick = $("#logout2").onclick = logout;
+    $$("#langToggle").forEach(b => b.onclick = toggleLang);
     $("#sf").onsubmit = e => { e.preventDefault(); const v = $("#q").value.trim(); if (v) go("/search?q=" + encodeURIComponent(v)); };
     addEventListener("scroll", () => $("#topbar") && $("#topbar").classList.toggle("scrolled", scrollY > 4), { passive: true });
   }
-  $("#nav").innerHTML = items.map(([p, i, t]) => `<button class="nav-item ${isOn(p) ? "on" : ""}" data-p="${p}">${ic(i)}${t}</button>`).join("");
-  $("#tabbar").innerHTML = items.slice(0, 5).map(([p, i, t]) => `<button class="${isOn(p) ? "on" : ""}" data-p="${p}">${ic(i)}${t.replace("考古題", "")}</button>`).join("");
+  $("#nav").innerHTML = items.map(([p, i, lbl]) => `<button class="nav-item ${isOn(p) ? "on" : ""}" data-p="${p}">${ic(i)}${lbl}</button>`).join("");
+  $("#tabbar").innerHTML = items.slice(0, 5).map(([p, i, lbl]) => `<button class="${isOn(p) ? "on" : ""}" data-p="${p}">${ic(i)}${lbl.replace("考古題", "")}</button>`).join("");
   $$("#nav [data-p], #tabbar [data-p]").forEach(b => b.onclick = () => go(b.dataset.p));
   if (parts[0] !== "search") $("#q").value = "";
 }
@@ -169,23 +679,23 @@ function viewLogin() {
   $("#root").innerHTML = `
   <div class="login">
     <section class="login-hero">
-      <div class="brand" style="color:#fff;padding:0"><span class="mark" style="background:#fff;color:var(--brand)">課</span>課問 KeWen</div>
+      <div class="brand" style="color:#fff;padding:0"><span class="mark" style="background:#fff;color:var(--brand)">課</span>${esc(t("app_name"))}</div>
       <div>
-        <h1>考前知道讀哪裡，<br>老師知道大家卡在哪。</h1>
-        <p class="tag">資料結構講義重點、歷屆考題定位與學習卡關分析</p>
+        <h1>${t("hero_title")}</h1>
+        <p class="tag">${esc(t("hero_tag"))}</p>
         <ul>
-          <li>${ic("book")}<span>9 章講義依主題整理，每個主題都有重點與考過的題目</span></li>
-          <li>${ic("target")}<span>155 題考古題可直接練習，標記會與不會</span></li>
-          <li>${ic("chart")}<span>老師即時看到哪個主題最多人卡住</span></li>
+          <li>${ic("book")}<span>${esc(t("hero_b1"))}</span></li>
+          <li>${ic("target")}<span>${esc(t("hero_b2"))}</span></li>
+          <li>${ic("chart")}<span>${esc(t("hero_b3"))}</span></li>
         </ul>
       </div>
-      <p style="opacity:.7;font-size:13px;margin:0">國立彰化師範大學 資訊工程學系 專題</p>
+      <p style="opacity:.7;font-size:13px;margin:0">${esc(t("hero_school"))}</p>
     </section>
     <section class="login-form">
       <div class="login-card">
-        <h2 style="font-size:22px">登入</h2>
-        <p class="muted" style="margin:4px 0 18px">第一次使用直接輸入學號就能開始，不用註冊。</p>
-        <div class="seg" id="roleSeg"><button data-r="student">學生</button><button data-r="teacher">老師</button></div>
+        <div class="row" style="justify-content:space-between;align-items:center"><h2 style="font-size:22px">${esc(t("login"))}</h2>${langBtnHtml()}</div>
+        <p class="muted" style="margin:4px 0 18px">${esc(t("login_hint"))}</p>
+        <div class="seg" id="roleSeg"><button data-r="student">${esc(t("student"))}</button><button data-r="teacher">${esc(t("teacher"))}</button></div>
         <form id="lf"></form>
       </div>
     </section>
@@ -193,48 +703,57 @@ function viewLogin() {
   const draw = () => {
     $$("#roleSeg button").forEach(b => b.classList.toggle("on", b.dataset.r === role));
     $("#lf").innerHTML = role === "student" ? `
-      <div><label class="lbl" for="sno">學號</label><input class="field" style="width:100%" id="sno" value="${esc(last.no)}" placeholder="例如 S1154001" autocomplete="username" required></div>
-      <div><label class="lbl" for="sname">姓名（選填）</label><input class="field" style="width:100%" id="sname" value="${esc(last.name)}" placeholder="顯示在首頁"></div>
-      <button class="btn primary lg block">開始使用</button>
-      <button type="button" class="btn ghost block" id="guest">${ic("play", "sm")}先用示範帳號看看</button>`
+      <div><label class="lbl" for="sno">${esc(t("student_no"))}</label><input class="field" style="width:100%" id="sno" value="${esc(last.no)}" placeholder="${esc(t("student_no_ph"))}" autocomplete="username" required></div>
+      <div><label class="lbl" for="sname">${esc(t("name_opt"))}</label><input class="field" style="width:100%" id="sname" value="${esc(last.name)}" placeholder="${esc(t("name_ph"))}"></div>
+      <button class="btn primary lg block">${esc(t("start_use"))}</button>
+      <button type="button" class="btn ghost block" id="guest">${ic("play", "sm")}${esc(t("demo_acc"))}</button>`
       : `
-      <div><label class="lbl" for="tpw">教師密碼</label><input class="field" style="width:100%" id="tpw" type="password" autocomplete="current-password" required></div>
-      <button class="btn primary lg block">登入教師端</button>
-      <p class="faint" style="margin:0">第一次使用的預設密碼是 <b>teacher</b>，登入後請到「設定」修改。</p>`;
+      <div><label class="lbl" for="tpw">${esc(t("teacher_pw"))}</label><input class="field" style="width:100%" id="tpw" type="password" autocomplete="current-password" required></div>
+      <button class="btn primary lg block">${esc(t("login_teacher"))}</button>
+      <p class="faint" style="margin:0">${t("default_pw_hint")}</p>`;
     const f = $("#lf");
     f.onsubmit = e => {
       e.preventDefault();
       if (role === "student") { const no = $("#sno").value.trim(), name = $("#sname").value.trim(); store.set("last_student", { no, name }); login({ role, student_no: no, name }); }
       else login({ role, password: $("#tpw").value });
     };
-    if ($("#guest")) $("#guest").onclick = () => login({ role: "student", student_no: "guest", name: "訪客" });
+    if ($("#guest")) $("#guest").onclick = () => login({ role: "student", student_no: "guest", name: t("guest") });
     setTimeout(() => (role === "student" ? $("#sno") : $("#tpw")).focus(), 30);
   };
   $$("#roleSeg button").forEach(b => b.onclick = () => { role = b.dataset.r; store.set("last_role", role); draw(); });
+  $("#langToggle").onclick = toggleLang;
   draw();
 }
 async function login(body) {
   try {
-    const btn = $("#lf .primary"); if (btn) { btn.disabled = true; btn.textContent = "登入中…"; }
+    const btn = $("#lf .primary"); if (btn) { btn.disabled = true; btn.textContent = t("logging_in"); }
     const r = await api("/api/login", body);
     setToken(r.token); await loadMe();
     $("#root").innerHTML = "";
     go(ME.role === "teacher" ? "/t/dash" : "/home");
-  } catch (e) { toast(e.message); const btn = $("#lf .primary"); if (btn) { btn.disabled = false; btn.textContent = body.role === "student" ? "開始使用" : "登入教師端"; } }
+  } catch (e) { toast(e.message); const btn = $("#lf .primary"); if (btn) { btn.disabled = false; btn.textContent = body.role === "student" ? t("start_use") : t("login_teacher"); } }
 }
 
 // ===================== 共用：考題 =====================
-const SRC = { course: ["本課程考古題", "hot"], slides: ["研究所（講義內）", "warn"], bank: ["研究所（題庫）", "warn"] };
+const getSrcMap = () => ({
+  course: [t("src_course_full"), "hot"],
+  slides: [t("src_slides_full"), "warn"],
+  bank: [t("src_bank_full"), "warn"],
+});
 function examTitle(e) {
-  if (e.source === "course") return `${e.exam_title} 第 ${e.question_no} 題`;
-  if (e.source === "bank") return `${e.label || e.exam_title}・${e.question_no}`;
-  return `${e.exam_title}（講義 p.${e.page_no}）`;
+  if (e.source === "course") return t("exam_course_title", { title: e.exam_title, no: e.question_no });
+  if (e.source === "bank") return t("exam_bank_title", { title: e.label || e.exam_title, no: e.question_no });
+  return t("exam_slides_title", { title: e.exam_title, page: e.page_no });
 }
-const examText = e => e.text_quality === "image_first" ? "這題以公式為主，文字擷取不完整，請看原始頁面。" : (e.text || "");
-const STATUS = { know: ["會了", "ok"], dont_know: ["不會", "hot"] };
-const statusPill = k => S.attempts[k] ? `<span class="pill ${STATUS[S.attempts[k]][1]}">${STATUS[S.attempts[k]][0]}</span>` : "";
+const examText = e => e.text_quality === "image_first" ? t("img_first_msg") : (e.text || "");
+const getStatusMap = () => ({ know: [t("know"), "ok"], dont_know: [t("dont_know"), "hot"] });
+const statusPill = k => {
+  const st = getStatusMap()[S.attempts[k]];
+  return st ? `<span class="pill ${st[1]}">${st[0]}</span>` : "";
+};
 function examRow(e) {
-  return `<button class="exam-row" data-e="${e.id}"><div class="et"><span class="pill ${SRC[e.source][1]}">${e.source === "course" ? "本課程" : "研究所"}</span>${esc(examTitle(e))}${statusPill(e.key)}</div><div class="clip">${esc(examText(e))}</div></button>`;
+  const srcMap = getSrcMap();
+  return `<button class="exam-row" data-e="${e.id}"><div class="et"><span class="pill ${srcMap[e.source][1]}">${e.source === "course" ? esc(t("src_course_short")) : esc(t("src_grad_short"))}</span>${esc(examTitle(e))}${statusPill(e.key)}</div><div class="clip">${esc(examText(e))}</div></button>`;
 }
 function bindExams(el) { $$("[data-e]", el).forEach(x => x.onclick = () => openExam(+x.dataset.e)); }
 function imgOf(e) {
@@ -259,21 +778,21 @@ async function openExam(id) {
   const e = exams.find(x => x.id === id);
   if (!e) return;
   tracker.push({ type: "exam_open", exam_id: e.id, page_id: e.page_id || null }); tracker.flush();
-  const img = imgOf(e), student = ME.role === "student";
+  const img = imgOf(e), student = ME.role === "student", srcMap = getSrcMap();
   const o = overlay(`
-    <div class="dh"><span class="pill ${SRC[e.source][1]}">${SRC[e.source][0]}</span><b style="flex:1">${esc(examTitle(e))}</b><button class="btn ghost iconbtn" data-close aria-label="關閉">${ic("x")}</button></div>
+    <div class="dh"><span class="pill ${srcMap[e.source][1]}">${esc(srcMap[e.source][0])}</span><b style="flex:1">${esc(examTitle(e))}</b><button class="btn ghost iconbtn" data-close aria-label="${esc(t("close"))}">${ic("x")}</button></div>
     <div class="db">
-      <div class="chips">${e.topics.map(t => `<button class="pill brand" style="border:0;cursor:pointer" data-topic="${t.chapter_id}:${t.id}">第 ${t.chapter_id} 章・${esc(t.name)}</button>`).join("")}</div>
+      <div class="chips">${e.topics.map(tp => `<button class="pill brand" style="border:0;cursor:pointer" data-topic="${tp.chapter_id}:${tp.id}">${esc(t("chapter_unit", { ch: tp.chapter_id }))}・${esc(tp.name)}</button>`).join("")}</div>
       ${e.note ? `<div class="note">${ic("help", "sm")}<span>${esc(e.note)}</span></div>` : ""}
       <pre class="qtext">${esc(examText(e))}</pre>
-      ${e.answer ? `<div><button class="btn" id="showAns">${ic("eye", "sm")}看解答</button><pre class="qtext ans" id="ans" hidden>${esc(e.answer)}</pre></div>` : `<p class="faint" style="margin:0">${e.source === "course" ? "老師沒有提供這題的解答，可以看下方的相似題詳解。" : "這題沒有附解答。"}</p>`}
-      ${e.links.length ? `<div><h3 style="margin-bottom:6px">${e.source === "course" ? "出題來源與相似題" : "本課程考過類似的題目"}</h3>${e.links.map(l => `<button class="exam-row" data-e="${l.id}"><div class="et">${ic("link", "sm")}${esc(l.source === "course" ? l.title + " 第 " + l.no + " 題" : l.source === "bank" ? l.title + "・" + l.no : l.title)}<span class="faint">相似度 ${Math.round(l.score * 100)}%</span></div></button>`).join("")}</div>` : ""}
-      ${img ? `<details class="more" ${e.source === "slides" || e.text_quality === "image_first" ? "open" : ""}><summary>${ic("file", "sm")}${e.source === "slides" ? "講義原頁" : "原始試卷"}</summary><img class="figure" src="${img}" alt="原始頁面" loading="lazy"></details>` : ""}
+      ${e.answer ? `<div><button class="btn" id="showAns">${ic("eye", "sm")}${esc(t("show_ans"))}</button><pre class="qtext ans" id="ans" hidden>${esc(e.answer)}</pre></div>` : `<p class="faint" style="margin:0">${esc(e.source === "course" ? t("no_ans_course") : t("no_ans_other"))}</p>`}
+      ${e.links.length ? `<div><h3 style="margin-bottom:6px">${esc(e.source === "course" ? t("similar_course") : t("similar_other"))}</h3>${e.links.map(l => `<button class="exam-row" data-e="${l.id}"><div class="et">${ic("link", "sm")}${esc(l.source === "course" ? t("exam_course_title", { title: l.title, no: l.no }) : l.source === "bank" ? t("exam_bank_title", { title: l.title, no: l.no }) : l.title)}<span class="faint">${esc(t("similarity_pct", { pct: Math.round(l.score * 100) }))}</span></div></button>`).join("")}</div>` : ""}
+      ${img ? `<details class="more" ${e.source === "slides" || e.text_quality === "image_first" ? "open" : ""}><summary>${ic("file", "sm")}${esc(e.source === "slides" ? t("orig_slides") : t("orig_exam"))}</summary><img class="figure" src="${img}" alt="${esc(t("orig_exam"))}" loading="lazy"></details>` : ""}
       <div class="row">
-        ${student ? `<button class="btn hot ${S.attempts[e.key] === "dont_know" ? "on" : ""}" data-res="dont_know">${ic("help", "sm")}不會</button><button class="btn okay ${S.attempts[e.key] === "know" ? "on" : ""}" data-res="know">${ic("check", "sm")}會了</button>` : ""}
+        ${student ? `<button class="btn hot ${S.attempts[e.key] === "dont_know" ? "on" : ""}" data-res="dont_know">${ic("help", "sm")}${esc(t("dont_know"))}</button><button class="btn okay ${S.attempts[e.key] === "know" ? "on" : ""}" data-res="know">${ic("check", "sm")}${esc(t("know"))}</button>` : ""}
         <span class="spacer"></span>
-        ${e.page_id ? `<button class="btn" id="jump">${ic("book", "sm")}到講義第 ${e.page_no} 頁</button>` : ""}
-        <button class="btn primary" id="practiceTopic">${ic("target", "sm")}練習這個主題</button>
+        ${e.page_id ? `<button class="btn" id="jump">${ic("book", "sm")}${esc(t("jump_page", { page: e.page_no }))}</button>` : ""}
+        <button class="btn primary" id="practiceTopic">${ic("target", "sm")}${esc(t("practice_topic"))}</button>
       </div>
     </div>`);
   if ($("#showAns", o)) $("#showAns", o).onclick = () => { $("#ans", o).hidden = false; $("#showAns", o).remove(); };
@@ -281,52 +800,60 @@ async function openExam(id) {
     const r = S.attempts[e.key] === b.dataset.res ? "clear" : b.dataset.res;
     await setAttempt(e, r);
     $$("[data-res]", o).forEach(x => x.classList.toggle("on", S.attempts[e.key] === x.dataset.res));
-    toast(r === "clear" ? "已取消標記" : r === "know" ? "標記為會了" : "標記為不會，之後可以在練習模式複習");
+    toast(r === "clear" ? t("toast_cleared") : r === "know" ? t("toast_know") : t("toast_dont_know"));
   });
   if ($("#jump", o)) $("#jump", o).onclick = () => { closeOverlay(); go(`/chapter/${e.chapter_id}?page=${e.page_id}`); };
   $("#practiceTopic", o).onclick = () => { closeOverlay(); go(`/practice?topic=${e.topic_id || (e.topics[0] || {}).id}`); };
-  $$("[data-topic]", o).forEach(b => b.onclick = () => { const [c, t] = b.dataset.topic.split(":"); closeOverlay(); go(`/chapter/${c}?topic=${t}`); });
+  $$("[data-topic]", o).forEach(b => b.onclick = () => { const [c, tpId] = b.dataset.topic.split(":"); closeOverlay(); go(`/chapter/${c}?topic=${tpId}`); });
   bindExams($(".db", o));
 }
 
 // ===================== 學生：首頁 =====================
-function greet() { const h = new Date().getHours(); return h < 11 ? "早安" : h < 18 ? "午安" : "晚安"; }
-const FOCUS = { weak: ["需加強", "hot"], todo: ["還沒讀", ""], doing: ["進行中", "warn"], done: ["完成", "ok"] };
+function greet() { const h = new Date().getHours(); return h < 11 ? t("morning") : h < 18 ? t("afternoon") : t("evening"); }
+const getFocusMap = () => ({
+  weak: [t("focus_weak"), "hot"],
+  todo: [t("focus_todo"), ""],
+  doing: [t("focus_doing"), "warn"],
+  done: [t("focus_done"), "ok"],
+});
 async function viewHome(page) {
   const [h, c] = await Promise.all([api("/api/home"), api("/api/chapters")]);
   S.chapters = c.chapters;
-  const st = h.stats, last = h.last;
+  const st = h.stats, last = h.last, focusMap = getFocusMap();
   page.innerHTML = `
-    <div class="head"><div><h1>${greet()}，${esc(ME.name || "同學")}</h1><p class="lead">從考過最多次的主題開始，讀完講義再做考古題。</p></div>
-      <div class="stats"><span class="stat"><b>${st.pages}</b>頁已讀</span><span class="stat"><b>${st.minutes}</b>分鐘</span><span class="stat"><b>${st.know}/${h.total_course_exams}</b>考古題會了</span></div></div>
+    <div class="head"><div><h1>${esc(greet())}，${esc(ME.name || t("friend"))}</h1><p class="lead">${esc(t("home_lead"))}</p></div>
+      <div class="stats"><span class="stat"><b>${st.pages}</b>${esc(t("pages_read"))}</span><span class="stat"><b>${st.minutes}</b>${esc(t("minutes"))}</span><span class="stat"><b>${st.know}/${h.total_course_exams}</b>${esc(t("know_exams"))}</span></div></div>
     <div class="grid g2">
       <div class="card">${last ? `
-        <div class="row-head" style="margin-bottom:12px"><h2>繼續閱讀</h2></div>
+        <div class="row-head" style="margin-bottom:12px"><h2>${esc(t("continue_read"))}</h2></div>
         <div class="resume"><img src="/pages/ch${String(last.chapter_id).padStart(2, "0")}_p${String(last.page_no).padStart(3, "0")}.jpg" alt="">
-          <div class="stack" style="gap:6px;min-width:0"><span class="faint">第 ${last.chapter_id} 章・${esc(last.topic || "")}</span><b style="line-height:1.4">${esc(last.title || "第 " + last.page_no + " 頁")}</b>
-          <div><button class="btn primary" id="resume">${ic("play", "sm")}從第 ${last.page_no} 頁繼續</button></div></div></div>`
-      : (() => { const f = h.focus[0] || { chapter_id: 1, id: 105, name: "Big-O 漸進符號" }; return `<div class="empty" style="padding:20px">${ic("book")}<h3>還沒開始讀</h3><p>建議從「${esc(f.name)}」開始，它是本課程考最多次的主題之一。</p><button class="btn primary" data-read="${f.chapter_id}:${f.id}">開始讀第 ${f.chapter_id} 章</button></div>`; })()}
+          <div class="stack" style="gap:6px;min-width:0"><span class="faint">${esc(t("chapter_unit", { ch: last.chapter_id }))}・${esc(last.topic || "")}</span><b style="line-height:1.4">${esc(last.title || t("page_unit", { page: last.page_no }))}</b>
+          <div><button class="btn primary" id="resume">${ic("play", "sm")}${esc(t("continue_page", { page: last.page_no }))}</button></div></div></div>`
+      : (() => { const f = h.focus[0] || { chapter_id: 1, id: 105, name: "Big-O 漸進符號" }; return `<div class="empty" style="padding:20px">${ic("book")}<h3>${esc(t("not_started_title"))}</h3><p>${esc(t("not_started_desc", { name: f.name }))}</p><button class="btn primary" data-read="${f.chapter_id}:${f.id}">${esc(t("start_chapter", { ch: f.chapter_id }))}</button></div>`; })()}
       </div>
       <div class="card">
-        <div class="row-head" style="margin-bottom:12px"><h2>今天的建議</h2></div>
+        <div class="row-head" style="margin-bottom:12px"><h2>${esc(t("today_tip"))}</h2></div>
         ${h.focus.length ? (() => { const f = h.focus[0]; return `
-          <p style="margin:0 0 4px" class="faint">第 ${f.chapter_id} 章・本課程考過 ${f.exams} 題</p>
+          <p style="margin:0 0 4px" class="faint">${esc(t("tested_n", { ch: f.chapter_id, n: f.exams }))}</p>
           <h2 style="font-size:20px;margin-bottom:6px">${esc(f.name)}</h2>
-          <p class="muted" style="margin:0 0 14px">${f.status === "weak" ? `你有 ${f.dont_know} 題標記不會，先回講義看重點再練一次。` : f.status === "todo" ? "還沒讀過這個主題，先看講義再試著練習考古題。" : "繼續把這個主題的考古題練完。"}</p>
-          <div class="row"><button class="btn" data-read="${f.chapter_id}:${f.id}">${ic("book", "sm")}讀講義</button><button class="btn primary" data-prac="${f.id}">${ic("target", "sm")}練習 ${f.exams} 題</button></div>`; })() : '<p class="muted">都完成了，做得好！</p>'}
+          <p class="muted" style="margin:0 0 14px">${esc(f.status === "weak" ? t("tip_weak", { n: f.dont_know }) : f.status === "todo" ? t("tip_todo") : t("tip_doing"))}</p>
+          <div class="row"><button class="btn" data-read="${f.chapter_id}:${f.id}">${ic("book", "sm")}${esc(t("read_slides"))}</button><button class="btn primary" data-prac="${f.id}">${ic("target", "sm")}${esc(t("practice_n", { n: f.exams }))}</button></div>`; })() : `<p class="muted">${esc(t("all_done"))}</p>`}
       </div>
     </div>
     <div class="section">
-      <div class="row-head"><h2>考前重點主題</h2><span class="faint">依本課程考過的題數排序，需加強的在前</span></div>
-      <div class="card pad0">${h.focus.map(f => `
-        <div class="focus-item"><span class="pill ${FOCUS[f.status][1]}" style="min-width:56px;justify-content:center">${FOCUS[f.status][0]}</span>
-          <div class="name"><b>${esc(f.name)}</b><span class="faint">第 ${f.chapter_id} 章・讀了 ${f.seen}/${f.pages} 頁・練習 會 ${f.know}${f.dont_know ? `、不會 ${f.dont_know}` : ""}</span></div>
-          <span class="pill hot hide-sm">${ic("flame", "sm")}考過 ${f.exams} 題</span>
-          <button class="btn sm ghost" data-read="${f.chapter_id}:${f.id}">讀講義</button><button class="btn sm" data-prac="${f.id}">練習</button></div>`).join("")}</div>
+      <div class="row-head"><h2>${esc(t("focus_topics"))}</h2><span class="faint">${esc(t("focus_hint"))}</span></div>
+      <div class="card pad0">${h.focus.map(f => {
+        const badge = focusMap[f.status] || [f.status, ""];
+        return `
+        <div class="focus-item"><span class="pill ${badge[1]}" style="min-width:56px;justify-content:center">${esc(badge[0])}</span>
+          <div class="name"><b>${esc(f.name)}</b><span class="faint">${esc(t("topic_progress", { ch: f.chapter_id, seen: f.seen, pages: f.pages, know: f.know, dk: f.dont_know ? t("topic_dk_part", { n: f.dont_know }) : "" }))}</span></div>
+          <span class="pill hot hide-sm">${ic("flame", "sm")}${esc(t("tested_short", { n: f.exams }))}</span>
+          <button class="btn sm ghost" data-read="${f.chapter_id}:${f.id}">${esc(t("read_slides"))}</button><button class="btn sm" data-prac="${f.id}">${esc(t("practice_btn"))}</button></div>`;
+      }).join("")}</div>
     </div>
-    ${c.crowd.length ? `<div class="section"><div class="row-head"><h2>大家最常卡在這裡</h2><span class="faint">匿名統計，至少 ${c.k} 人才顯示</span></div>
-      <div class="card pad0">${c.crowd.map(x => `<div class="focus-item" style="cursor:pointer" data-read="${x.chapter_id}:${x.topic_id}">${ic("users", "sm")}<div class="name"><b>${esc(x.name)}</b><span class="faint">${esc(x.chapter)}</span></div><span class="pill hot">${x.stuck_users} 人卡住</span></div>`).join("")}</div></div>` : ""}
-    <div class="section"><div class="row-head"><h2>章節</h2></div>${chapterGrid(c.chapters)}</div>`;
+    ${c.crowd.length ? `<div class="section"><div class="row-head"><h2>${esc(t("crowd_title"))}</h2><span class="faint">${esc(t("crowd_hint", { k: c.k }))}</span></div>
+      <div class="card pad0">${c.crowd.map(x => `<div class="focus-item" style="cursor:pointer" data-read="${x.chapter_id}:${x.topic_id}">${ic("users", "sm")}<div class="name"><b>${esc(x.name)}</b><span class="faint">${esc(x.chapter)}</span></div><span class="pill hot">${esc(t("stuck_people", { n: x.stuck_users }))}</span></div>`).join("")}</div></div>` : ""}
+    <div class="section"><div class="row-head"><h2>${esc(t("all_chapters"))}</h2></div>${chapterGrid(c.chapters)}</div>`;
   if ($("#resume")) $("#resume").onclick = () => go(`/chapter/${last.chapter_id}?page=${last.id}`);
   bindNav(page);
 }
@@ -334,455 +861,421 @@ function chapterGrid(chs) {
   return `<div class="grid gauto">${chs.map(c => `
     <div class="card ch-card" data-ch="${c.id}" tabindex="0" role="button">
       <div class="ch-no">CHAPTER ${c.id}</div><div class="ch-title">${esc(c.title)}</div>
-      <div class="row">${c.course_exams ? `<span class="pill hot">考過 ${c.course_exams} 題</span>` : `<span class="pill">本課程沒考過</span>`}${c.grad_exams ? `<span class="pill warn">研究所 ${c.grad_exams}</span>` : ""}</div>
-      ${c.pages ? `<div><div class="progress"><i style="width:${Math.round(100 * c.seen / c.pages)}%"></i></div><span class="faint">${ME.role === "student" ? `已讀 ${c.seen}/${c.pages} 頁` : `${c.pages} 頁・${c.topics} 個主題`}</span></div>` : `<span class="faint">沒有講義，只有考題與重點</span>`}
+      <div class="row">${c.course_exams ? `<span class="pill hot">${esc(t("tested_short", { n: c.course_exams }))}</span>` : `<span class="pill">${esc(t("no_course_exams"))}</span>`}${c.grad_exams ? `<span class="pill warn">${esc(t("grad_short_n", { n: c.grad_exams }))}</span>` : ""}</div>
+      ${c.pages ? `<div><div class="progress"><i style="width:${Math.round(100 * c.seen / c.pages)}%"></i></div><span class="faint">${ME.role === "student" ? esc(t("seen_pages_n", { seen: c.seen, pages: c.pages })) : esc(t("pages_topics_n", { pages: c.pages, topics: c.topics }))}</span></div>` : `<span class="faint">${esc(t("no_slides_only_exams"))}</span>`}
     </div>`).join("")}</div>`;
 }
 function bindNav(el) {
   $$("[data-ch]", el).forEach(x => { x.onclick = () => go("/chapter/" + x.dataset.ch); x.onkeydown = ev => { if (ev.key === "Enter") go("/chapter/" + x.dataset.ch); }; });
-  $$("[data-read]", el).forEach(x => x.onclick = ev => { ev.stopPropagation(); const [c, t] = x.dataset.read.split(":"); go(`/chapter/${c}?topic=${t}`); });
+  $$("[data-read]", el).forEach(x => x.onclick = ev => { ev.stopPropagation(); const [c, tpId] = x.dataset.read.split(":"); go(`/chapter/${c}?topic=${tpId}`); });
   $$("[data-prac]", el).forEach(x => x.onclick = ev => { ev.stopPropagation(); go("/practice?topic=" + x.dataset.prac); });
 }
 async function viewChapters(page) {
   const c = await api("/api/chapters");
-  page.innerHTML = `<div class="head"><div><h1>全部章節</h1><p class="lead">講義依主題整理；紅色標籤是本課程歷屆考卷考過的題數。</p></div></div>${chapterGrid(c.chapters)}`;
+  page.innerHTML = `<div class="head"><div><h1>${esc(t("all_chapters"))}</h1><p class="lead">${esc(t("chapters_lead"))}</p></div></div>${chapterGrid(c.chapters)}`;
   bindNav(page);
 }
 
 // ===================== 學生：讀講義 =====================
-const pointsHtml = t => t && t.points.length
-  ? `<ul class="points">${t.points.map(k => `<li class="${k.source === "teacher" ? "teacher" : ""}">${esc(k.content)}${k.source === "teacher" ? ' <span class="pill brand">老師補充</span>' : ""}</li>`).join("")}</ul>`
-  : '<p class="muted" style="margin:0">這個主題還沒有整理重點。</p>';
+const pointsHtml = tp => tp && tp.points.length
+  ? `<ul class="points">${tp.points.map(k => `<li class="${k.source === "teacher" ? "teacher" : ""}">${esc(k.content)}${k.source === "teacher" ? ` <span class="pill brand">${esc(t("teacher_added"))}</span>` : ""}</li>`).join("")}</ul>`
+  : `<p class="muted" style="margin:0">${esc(t("no_points_topic"))}</p>`;
 function topicExams(d, tid) {
-  const ex = d.exams.filter(e => e.topics.some(t => t.id === tid));
-  if (!ex.length) return '<p class="muted" style="margin:0">這個主題目前沒有收錄考題。</p>';
+  const ex = d.exams.filter(e => e.topics.some(tp => tp.id === tid));
+  if (!ex.length) return `<p class="muted" style="margin:0">${esc(t("no_topic_exams"))}</p>`;
   const c = ex.filter(e => e.source === "course"), g = ex.filter(e => e.source !== "course");
-  return `${c.length ? `<p class="faint" style="margin:0">本課程考過 ${c.length} 題</p>${c.map(examRow).join("")}` : ""}${g.length ? `<p class="faint" style="margin:14px 0 0">研究所考題 ${g.length} 題</p>${g.map(examRow).join("")}` : ""}`;
+  return `${c.length ? `<p class="faint" style="margin:0">${esc(t("course_exams_n", { n: c.length }))}</p>${c.map(examRow).join("")}` : ""}${g.length ? `<p class="faint" style="margin:14px 0 0">${esc(t("grad_exams_n", { n: g.length }))}</p>${g.map(examRow).join("")}` : ""}`;
 }
 async function viewChapter(page, cid, q) {
   const [d] = await Promise.all([api("/api/chapter/" + cid), loadExams()]);
-  d.exams = S.exams.filter(e => e.topics.some(t => t.chapter_id === cid));
+  d.exams = S.exams.filter(e => e.topics.some(tp => tp.chapter_id === cid));
   const pages = d.pages, student = ME.role === "student";
-  const slideTopics = d.topics.filter(t => t.first_page), examOnly = d.topics.filter(t => !t.first_page);
-  const head = `<div class="head" style="align-items:center"><div class="row" style="gap:12px"><button class="btn ghost iconbtn" onclick="history.length>1?history.back():go('/chapters')" aria-label="返回">${ic("back")}</button>
+  const slideTopics = d.topics.filter(tp => tp.first_page), examOnly = d.topics.filter(tp => !tp.first_page);
+  const head = `<div class="head" style="align-items:center"><div class="row" style="gap:12px"><button class="btn ghost iconbtn" onclick="history.length>1?history.back():go('/chapters')" aria-label="${esc(t("back_btn"))}">${ic("back")}</button>
     <div><p class="faint" style="margin:0">CHAPTER ${d.chapter.id}</p><h1>${esc(d.chapter.title)}</h1></div></div>
-    ${pages.length && student ? `<div style="min-width:200px"><div class="progress"><i id="chProg"></i></div><span class="faint" id="chProgT"></span></div>` : ""}</div>
-    ${d.chapter.note ? `<div class="note info" style="margin-bottom:16px">${ic("help", "sm")}<span>${esc(d.chapter.note)}</span></div>` : ""}`;
-  const examOnlyHtml = examOnly.length ? `<div class="section"><div class="row-head"><h2>${pages.length ? "講義沒有投影片、但有考的主題" : "主題"}</h2></div><div class="stack">${examOnly.map(t => `
-    <div class="card" id="xt${t.id}"><div class="row" style="margin-bottom:10px"><h2>${esc(t.name)}</h2>${t.course_exams ? `<span class="pill hot">考過 ${t.course_exams} 題</span>` : ""}<span class="spacer"></span><button class="btn sm" data-prac="${t.id}">${ic("target", "sm")}練習</button></div>
-    <div class="grid g2"><div>${pointsHtml(t)}</div><div>${topicExams(d, t.id)}</div></div></div>`).join("")}</div></div>` : "";
+    ${pages.length && student ? `<button class="btn" id="jumpStuck">${ic("help", "sm")}${esc(t("view_stuck_pages"))}</button>` : ""}</div>`;
   if (!pages.length) {
-    page.innerHTML = head + examOnlyHtml;
-    bindExams(page); bindNav(page);
-    if (q.get("topic")) setTimeout(() => $("#xt" + q.get("topic"))?.scrollIntoView({ behavior: "smooth" }), 50);
-    return;
+    page.innerHTML = `${head}<div class="grid g2"><div class="card"><h2>${esc(t("points_heading"))}</h2><div class="stack" style="margin-top:12px">${d.topics.map(tp => `<div><b>${esc(tp.name)}</b><div style="margin-top:4px">${pointsHtml(tp)}</div></div>`).join("")}</div></div>
+      <div class="card"><h2>${esc(t("exams_count_heading", { n: d.exams.length }))}</h2>${d.exams.length ? d.exams.map(examRow).join("") : `<p class="muted">${esc(t("no_chapter_exams"))}</p>`}</div></div>`;
+    bindExams(page); return;
   }
-  let idx = 0, tab = "points";
-  if (q.get("page")) idx = Math.max(0, pages.findIndex(p => p.id === +q.get("page")));
-  else if (q.get("topic")) idx = Math.max(0, pages.findIndex(p => p.topic_id === +q.get("topic")));
-  page.innerHTML = head + `
-    <div class="reader">
-      <nav class="card toc" id="toc" aria-label="主題目錄"></nav>
-      <div class="card viewer">
-        <img class="slide" id="slide" alt="投影片">
-        <div class="tools">
-          <button class="btn iconbtn" id="prev" aria-label="上一頁">${ic("left")}</button>
-          <span class="pageinfo" id="pinfo"></span>
-          <button class="btn iconbtn" id="next" aria-label="下一頁">${ic("right")}</button>
-          <button class="btn ghost iconbtn" id="full" title="全螢幕（F）" aria-label="全螢幕">${ic("expand")}</button>
-          <span class="spacer"></span>
-          ${student ? `<button class="btn hot" id="stuck">${ic("help", "sm")}看不懂</button><button class="btn okay" id="ok">${ic("check", "sm")}懂了</button>` : ""}
-        </div>
-        <div class="strip" id="strip"></div>
-        <p class="faint kbd-hint" style="margin:8px 0 0">鍵盤：← → 翻頁・F 全螢幕${student ? "・按「看不懂」只有老師看得到統計，不會公開你的名字" : ""}</p>
-      </div>
-      <aside class="card panel"><div class="tabs" id="ptabs"></div><div class="body" id="pbody"></div></aside>
-    </div>${examOnlyHtml}`;
-  bindExams(page); bindNav(page);
-  const toc = $("#toc");
-  function drawToc(cur) {
-    toc.innerHTML = slideTopics.map(t => {
-      const ps = pages.filter(p => p.topic_id === t.id), seen = ps.filter(p => p.seen).length;
-      return `<div class="toc-item ${t.id === cur ? "on" : ""}" data-t="${t.id}" tabindex="0"><div style="flex:1;min-width:0"><div class="t">${esc(t.name)}</div><div class="r">p.${t.first_page}–${t.last_page}</div>${student ? `<div class="bar"><i style="width:${ps.length ? 100 * seen / ps.length : 0}%"></i></div>` : ""}</div>${t.course_exams ? `<span class="pill hot">${t.course_exams}</span>` : ""}</div>`;
-    }).join("") + examOnly.map(t => `<div class="toc-item" data-x="${t.id}"><div style="flex:1"><div class="t">${esc(t.name)}</div><div class="r">只有考題</div></div>${t.course_exams ? `<span class="pill hot">${t.course_exams}</span>` : ""}</div>`).join("");
-    $$("[data-t]", toc).forEach(el => el.onclick = () => { const i = pages.findIndex(p => p.topic_id === +el.dataset.t); if (i >= 0) show(i); });
-    $$("[data-x]", toc).forEach(el => el.onclick = () => $("#xt" + el.dataset.x).scrollIntoView({ behavior: "smooth" }));
-  }
-  function drawPanel(p) {
-    const t = d.topics.find(t => t.id === p.topic_id);
-    const n = t ? d.exams.filter(e => e.topics.some(x => x.id === t.id)).length : 0;
-    $("#ptabs").innerHTML = `<button data-tab="points" class="${tab === "points" ? "on" : ""}">重點</button><button data-tab="exams" class="${tab === "exams" ? "on" : ""}">考題 ${n}</button>`;
-    $$("#ptabs button").forEach(b => b.onclick = () => { tab = b.dataset.tab; drawPanel(p); });
-    $("#pbody").innerHTML = !t ? "" : tab === "points"
-      ? `<p class="faint" style="margin:0 0 8px">${esc(t.name)}</p>${pointsHtml(t)}<div class="row" style="margin-top:16px"><button class="btn sm primary" data-prac="${t.id}">${ic("target", "sm")}練習這個主題</button>${n ? `<button class="btn sm" id="seeEx">看 ${n} 題考題</button>` : ""}</div>`
-      : topicExams(d, t.id);
-    bindExams($("#pbody")); bindNav($("#pbody"));
-    if ($("#seeEx")) $("#seeEx").onclick = () => { tab = "exams"; drawPanel(p); };
-  }
-  function drawStrip() {
-    $("#strip").innerHTML = pages.map((p, i) => `<button data-i="${i}" title="p.${p.page_no} ${esc(p.title)}" class="${[p.seen && "seen", p.stuck && "stuck", p.kind === "exam" && "exam", i === idx && "on"].filter(Boolean).join(" ")}">${p.page_no}</button>`).join("");
-    $$("#strip button").forEach(b => b.onclick = () => show(+b.dataset.i));
-    $("#strip .on")?.scrollIntoView({ block: "nearest", inline: "center" });
-  }
-  function progress() {
-    if (!$("#chProg")) return;
-    const s = pages.filter(p => p.seen).length;
-    $("#chProg").style.width = `${100 * s / pages.length}%`; $("#chProgT").textContent = `已讀 ${s} / ${pages.length} 頁`;
-  }
-  function show(i) {
-    idx = Math.max(0, Math.min(pages.length - 1, i));
-    const p = pages[idx];
-    $("#slide").src = "/pages/" + p.image;
-    $("#slide").alt = `第 ${p.page_no} 頁：${p.title}`;
-    $("#pinfo").textContent = `${p.page_no} / ${pages.at(-1).page_no}`;
-    $("#prev").disabled = idx === 0; $("#next").disabled = idx === pages.length - 1;
-    if (student) { p.seen = true; tracker.start(p.id); $("#stuck").classList.toggle("on", !!p.stuck); $("#ok").classList.toggle("on", !!p.understood); }
-    drawToc(p.topic_id); drawPanel(p); drawStrip(); progress();
-    history.replaceState(null, "", `#/chapter/${cid}?page=${p.id}`);
-    if ($(".lightbox img")) { $(".lightbox img").src = "/pages/" + p.image; $(".lightbox .pageinfo").textContent = `${p.page_no} / ${pages.at(-1).page_no}`; }
-    [pages[idx + 1], pages[idx - 1]].forEach(n => { if (n) new Image().src = "/pages/" + n.image; });   // 預先載入前後頁
-  }
-  function lightbox() {
-    const lb = document.createElement("div");
-    lb.className = "lightbox";
-    lb.innerHTML = `<img alt="投影片"><div class="tools"><button class="btn iconbtn" data-a="-1" aria-label="上一頁">${ic("left")}</button><span class="pageinfo"></span><button class="btn iconbtn" data-a="1" aria-label="下一頁">${ic("right")}</button><button class="btn" data-close>${ic("x", "sm")}關閉（Esc）</button></div>`;
-    document.body.appendChild(lb);
-    $$("[data-a]", lb).forEach(b => b.onclick = () => show(idx + +b.dataset.a));
-    $("[data-close]", lb).onclick = () => lb.remove();
-    lb.onclick = ev => { if (ev.target === lb) lb.remove(); };
-    show(idx);
-  }
-  $("#prev").onclick = () => show(idx - 1);
-  $("#next").onclick = () => show(idx + 1);
-  $("#full").onclick = $("#slide").onclick = lightbox;
-  KEYHANDLER = e => {
-    if (e.key === "ArrowLeft") show(idx - 1); else if (e.key === "ArrowRight") show(idx + 1);
-    else if ((e.key === "f" || e.key === "F") && !$(".lightbox")) lightbox();
+  let idx = 0, panelTab = q.get("tab") || "points", stuckOnly = false;
+  if (q.get("page")) { const i = pages.findIndex(p => p.id === +q.get("page")); if (i >= 0) idx = i; }
+  else if (q.get("topic")) { const tp = d.topics.find(x => x.id === +q.get("topic")); if (tp && tp.first_page) { const i = pages.findIndex(p => p.page_no >= tp.first_page); if (i >= 0) idx = i; } }
+  const curPage = () => pages[idx];
+  const curTopic = () => { const p = curPage(); return d.topics.find(tp => tp.id === p.topic_id) || slideTopics.find(tp => tp.first_page <= p.page_no && (!tp.last_page || p.page_no <= tp.last_page)) || slideTopics[0]; };
+  const pageExams = p => d.exams.filter(e => e.page_id === p.id || (!e.page_id && e.topics.some(tp => tp.id === (curTopic() && curTopic().id))));
+  const render = () => {
+    const p = curPage(), tp = curTopic(), ex = pageExams(p);
+    const seenN = pages.filter(x => x.seen).length;
+    page.innerHTML = `${head}
+      <div class="reader">
+        <aside class="card toc">
+          <div class="faint" style="padding:4px 10px 8px">${esc(t("seen_pages_n", { seen: seenN, pages: pages.length }))}</div>
+          ${slideTopics.map(item => {
+            const on = tp && tp.id === item.id;
+            const tpPages = pages.filter(x => x.topic_id === item.id);
+            const seenT = tpPages.filter(x => x.seen).length;
+            const pct = tpPages.length ? Math.round(100 * seenT / tpPages.length) : 0;
+            return `<div class="toc-item ${on ? "on" : ""}" data-tid="${item.id}"><div style="flex:1;min-width:0"><div class="t">${esc(item.name)}</div><div class="bar"><i style="width:${pct}%"></i></div></div><div class="r">${item.course_exams ? esc(t("n_q_short", { n: item.course_exams })) : `p.${item.first_page}`}</div></div>`;
+          }).join("")}
+          ${examOnly.length ? `<div class="faint" style="padding:12px 10px 4px">${esc(t("extra_exam_topics"))}</div>${examOnly.map(item => `<div class="toc-item" data-prac="${item.id}"><div class="t">${esc(item.name)}</div><div class="r">${esc(t("n_q_short", { n: item.course_exams }))}</div></div>`).join("")}` : ""}
+        </aside>
+        <section class="card viewer">
+          <img class="slide" id="slide" src="/pages/${esc(p.image)}" alt="${esc(t("slide_alt", { page: p.page_no }))}" title="${esc(t("slide_zoom_title"))}">
+          <div class="tools">
+            <button class="btn iconbtn" id="prev" ${idx === 0 ? "disabled" : ""} aria-label="${esc(t("prev_page_aria"))}">${ic("left")}</button>
+            <span class="pageinfo">${esc(t("page_counter", { page: p.page_no, cur: idx + 1, total: pages.length }))}</span>
+            <button class="btn iconbtn" id="next" ${idx === pages.length - 1 ? "disabled" : ""} aria-label="${esc(t("next_page_aria"))}">${ic("right")}</button>
+            ${student ? `<button class="btn sm hot ${p.stuck ? "on" : ""}" id="btnStuck">${ic("help", "sm")}${esc(p.stuck ? t("marked_stuck") : t("mark_stuck"))}</button>
+            <button class="btn sm okay ${p.understood ? "on" : ""}" id="btnOk">${ic("check", "sm")}${esc(p.understood ? t("marked_ok") : t("mark_ok"))}</button>` : ""}
+            <span class="spacer"></span>
+            <button class="btn sm ghost" id="zoom">${ic("expand", "sm")}<span class="kbd-hint">${esc(t("zoom_btn"))}</span></button>
+          </div>
+          <div class="strip" id="strip">${pages.map((x, i) => {
+            if (stuckOnly && !x.stuck) return "";
+            const hasEx = d.exams.some(e => e.page_id === x.id);
+            return `<button class="${[i === idx ? "on" : "", x.seen ? "seen" : "", x.stuck ? "stuck" : "", hasEx ? "exam" : ""].filter(Boolean).join(" ")}" data-i="${i}" title="${esc(t("strip_title", { page: x.page_no, stuck: x.stuck ? t("strip_stuck") : "", exam: hasEx ? t("strip_exam") : "" }))}">${x.page_no}</button>`;
+          }).join("")}</div>
+        </section>
+        <aside class="card panel">
+          <div class="tabs" id="ptabs">
+            <button data-tab="points" class="${panelTab === "points" ? "on" : ""}">${esc(t("tab_points"))}</button>
+            <button data-tab="exams" class="${panelTab === "exams" ? "on" : ""}">${esc(t("tab_exams", { n: ex.length }))}</button>
+          </div>
+          <div class="body" id="pbody"></div>
+        </aside>
+      </div>`;
+    drawPanel(tp, ex);
+    bindReader(p, tp);
   };
-  if (student) {
-    $("#stuck").onclick = () => {
-      const p = pages[idx]; p.stuck = !p.stuck; if (p.stuck) p.understood = false;
-      tracker.push({ type: p.stuck ? "stuck" : "unstuck", page_id: p.id }); tracker.flush();
-      toast(p.stuck ? "已記下。可以先看右邊的重點，或到練習模式試試這個主題" : "已取消");
-      show(idx);
+  const drawPanel = (tp, ex) => {
+    const b = $("#pbody");
+    if (panelTab === "points") {
+      b.innerHTML = `${tp ? `<p class="faint" style="margin:0 0 4px">${esc(t("cur_topic_label"))}</p><h3 style="margin-bottom:12px">${esc(tp.name)}</h3>` : ""}${pointsHtml(tp)}${tp && tp.course_exams ? `<div style="margin-top:16px"><button class="btn primary sm block" data-prac="${tp.id}">${ic("target", "sm")}${esc(t("practice_topic_n", { n: tp.course_exams }))}</button></div>` : ""}`;
+    } else {
+      b.innerHTML = ex.length ? ex.map(examRow).join("") : `<p class="muted" style="margin:0">${esc(t("no_page_exams"))}</p>`;
+      bindExams(b);
+    }
+    bindNav(b);
+  };
+  const goPage = i => {
+    if (i < 0 || i >= pages.length) return;
+    idx = i; pages[idx].seen = true;
+    tracker.start(pages[idx].id);
+    render();
+    const activeStrip = $(`#strip button[data-i="${idx}"]`);
+    if (activeStrip) activeStrip.scrollIntoView({ behavior: "nearest", inline: "center" });
+  };
+  const bindReader = (p, tp) => {
+    $("#prev").onclick = () => goPage(idx - 1);
+    $("#next").onclick = () => goPage(idx + 1);
+    $("#slide").onclick = $("#zoom").onclick = () => openLightbox(p, tp);
+    $$("#strip button[data-i]").forEach(b => b.onclick = () => goPage(+b.dataset.i));
+    $$(".toc [data-tid]").forEach(el => {
+      el.onclick = () => {
+        const item = d.topics.find(x => x.id === +el.dataset.tid);
+        if (item && item.first_page) { const i = pages.findIndex(x => x.page_no >= item.first_page); if (i >= 0) goPage(i); }
+      };
+    });
+    $$("#ptabs button").forEach(b => b.onclick = () => { panelTab = b.dataset.tab; render(); });
+    if ($("#btnStuck")) $("#btnStuck").onclick = async () => {
+      if (p.stuck) {
+        p.stuck = false;
+        tracker.push({ type: "unstuck", page_id: p.id });
+        await tracker.flush();
+        toast(t("toast_unstuck"));
+      } else {
+        p.stuck = true; p.understood = false;
+        tracker.push({ type: "stuck", page_id: p.id });
+        await tracker.flush();
+        toast(t("toast_stuck"));
+      }
+      render();
     };
-    $("#ok").onclick = () => {
-      const p = pages[idx]; if (p.understood) return;
-      p.understood = true; p.stuck = false; tracker.push({ type: "understood", page_id: p.id }); tracker.flush(); show(idx + (idx < pages.length - 1 ? 1 : 0));
+    if ($("#btnOk")) $("#btnOk").onclick = async () => {
+      p.understood = !p.understood;
+      if (p.understood) p.stuck = false;
+      tracker.push({ type: "understood", page_id: p.id });
+      await tracker.flush();
+      toast(p.understood ? t("toast_ok") : t("toast_ok_cancel"));
+      render();
     };
-  }
-  show(idx);
+    bindNav(page);
+  };
+  if ($("#jumpStuck")) $("#jumpStuck").onclick = () => {
+    const sPages = pages.filter(p => p.stuck);
+    if (!sPages.length) return toast(t("no_chapter_stuck"));
+    stuckOnly = !stuckOnly;
+    const i = pages.findIndex(p => p.stuck);
+    if (i >= 0) goPage(i); else render();
+  };
+  KEYHANDLER = e => {
+    if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); goPage(idx - 1); }
+    else if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); goPage(idx + 1); }
+  };
+  pages[idx].seen = true;
+  tracker.start(pages[idx].id);
+  render();
+}
+function openLightbox(p, tp) {
+  const lb = document.createElement("div");
+  lb.className = "lightbox";
+  lb.innerHTML = `<img src="/pages/${esc(p.image)}" alt="${esc(t("lb_img_alt", { page: p.page_no }))}"><div class="tools"><button class="btn sm" id="lbPrev">${ic("left", "sm")}${esc(t("lb_prev"))}</button><span>${esc(t("lb_page_label", { page: p.page_no, topic: tp ? "・" + tp.name : "" }))}</span><button class="btn sm" id="lbNext">${esc(t("lb_next"))}${ic("right", "sm")}</button><button class="btn sm" data-close>${ic("x", "sm")}${esc(t("close"))}</button></div>`;
+  lb.onclick = ev => { if (ev.target === lb || ev.target.closest("[data-close]")) lb.remove(); };
+  $("#lbPrev", lb).onclick = () => { lb.remove(); const prevBtn = $("#prev"); if (prevBtn && !prevBtn.disabled) prevBtn.click(); };
+  $("#lbNext", lb).onclick = () => { lb.remove(); const nextBtn = $("#next"); if (nextBtn && !nextBtn.disabled) nextBtn.click(); };
+  document.body.appendChild(lb);
 }
 
 // ===================== 學生：考古題練習 =====================
-function shuffle(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
 async function viewPractice(page, q) {
-  const [exams, ch] = await Promise.all([loadExams(), S.chapters ? { chapters: S.chapters } : api("/api/chapters")]);
-  S.chapters = ch.chapters;
-  const student = ME.role === "student";
-  const pre = store.get("practice", { chapter: "", topic: "", source: "course", mode: "all", order: "paper" });
-  const opt = { ...pre };
-  if (q.get("topic")) { const tid = +q.get("topic"); opt.topic = String(tid); opt.chapter = String(Math.floor(tid / 100)); opt.mode = "all"; }
-  const topicsOf = cid => { const m = new Map(); exams.forEach(e => e.topics.forEach(t => { if (!cid || t.chapter_id == cid) m.set(t.id, t); })); return [...m.values()].sort((a, b) => a.id - b.id); };
-  const pick = () => exams.filter(e => (opt.source === "all" || e.source === "course")
-    && (!opt.chapter || e.topics.some(t => t.chapter_id == opt.chapter)) && (!opt.topic || e.topics.some(t => t.id == opt.topic))
-    && (opt.mode === "all" || (opt.mode === "dont_know" ? S.attempts[e.key] === "dont_know" : !S.attempts[e.key])));
-
-  function setup() {
-    KEYHANDLER = null;
-    const course = exams.filter(e => e.source === "course");
-    const know = course.filter(e => S.attempts[e.key] === "know").length, dk = course.filter(e => S.attempts[e.key] === "dont_know").length;
-    page.innerHTML = `<div class="practice">
-      <div class="head"><div><h1>考古題練習</h1><p class="lead">一次一題：先自己想，再看解答，然後誠實按「會了」或「不會」。</p></div></div>
-      ${student ? `<div class="card" style="margin-bottom:16px"><div class="row"><b>本課程 ${course.length} 題</b><span class="spacer"></span><span class="pill ok">會了 ${know}</span><span class="pill hot">不會 ${dk}</span><span class="pill">還沒練 ${course.length - know - dk}</span></div>
-        <div class="progress" style="margin-top:12px;display:flex"><i style="width:${100 * know / course.length}%;background:var(--ok)"></i><i style="width:${100 * dk / course.length}%;background:var(--hot)"></i></div></div>` : ""}
-      <div class="card stack" style="gap:18px">
-        <div class="grid g2">
-          <div><label class="lbl" for="pc">章節</label><select class="field" style="width:100%" id="pc"><option value="">全部章節</option>${S.chapters.map(c => `<option value="${c.id}" ${opt.chapter == c.id ? "selected" : ""}>第 ${c.id} 章 ${esc(c.title)}</option>`).join("")}</select></div>
-          <div><label class="lbl" for="pt">主題</label><select class="field" style="width:100%" id="pt"></select></div>
+  const exams = await loadExams();
+  const course = exams.filter(e => e.source === "course");
+  let mode = q.get("mode") || (q.get("topic") ? "topic" : "all");
+  let topicId = q.get("topic") ? +q.get("topic") : "";
+  let pool = [], idx = 0, answered = 0, knowN = 0, dontKnowN = 0;
+  const topicsList = [];
+  const seenT = new Set();
+  for (const e of course) for (const tp of e.topics) if (!seenT.has(tp.id)) { seenT.add(tp.id); topicsList.push(tp); }
+  const buildPool = () => {
+    let list = [...course];
+    if (mode === "topic" && topicId) list = list.filter(e => e.topics.some(item => item.id === +topicId));
+    else if (mode === "dont_know") list = list.filter(e => S.attempts[e.key] === "dont_know");
+    else if (mode === "unseen") list = list.filter(e => !S.attempts[e.key]);
+    for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
+    pool = list; idx = 0; answered = 0; knowN = 0; dontKnowN = 0;
+  };
+  buildPool();
+  const draw = () => {
+    const controls = `<div class="card" style="margin-bottom:16px"><div class="row" style="gap:10px">
+      <select class="field" id="pmode"><option value="all" ${mode === "all" ? "selected" : ""}>${esc(t("pmode_all", { n: course.length }))}</option><option value="dont_know" ${mode === "dont_know" ? "selected" : ""}>${esc(t("pmode_dont_know"))}</option><option value="unseen" ${mode === "unseen" ? "selected" : ""}>${esc(t("pmode_unseen"))}</option><option value="topic" ${mode === "topic" ? "selected" : ""}>${esc(t("pmode_topic"))}</option></select>
+      ${mode === "topic" ? `<select class="field" id="ptopic"><option value="">${esc(t("select_topic_ph"))}</option>${topicsList.map(tp => `<option value="${tp.id}" ${+topicId === tp.id ? "selected" : ""}>${esc(t("chapter_unit", { ch: tp.chapter_id }))}・${esc(tp.name)}</option>`).join("")}</select>` : ""}
+      <span class="spacer"></span>
+      <button class="btn sm" id="reshuffle">${ic("shuffle", "sm")}${esc(t("reshuffle_btn"))}</button>
+    </div></div>`;
+    if (!pool.length) {
+      page.innerHTML = `<div class="head"><div><h1>${esc(t("nav_practice"))}</h1></div></div><div class="practice">${controls}<div class="card empty">${ic("check")}<h3>${esc(t("empty_pool_title"))}</h3><p>${esc(t("empty_pool_desc"))}</p></div></div>`;
+      bindControls(); return;
+    }
+    if (idx >= pool.length) {
+      page.innerHTML = `<div class="head"><div><h1>${esc(t("nav_practice"))}</h1></div></div><div class="practice">${controls}<div class="card qcard" style="text-align:center">
+        <p class="faint" style="margin:0 0 6px">${esc(t("round_done"))}</p>
+        <div class="summary-num">${knowN} / ${pool.length}</div>
+        <p class="muted" style="margin:8px 0 20px">${esc(t("round_summary", { know: knowN, dk: dontKnowN }))}</p>
+        <div class="row" style="justify-content:center">
+          ${dontKnowN ? `<button class="btn hot" id="retryWeak">${ic("refresh", "sm")}${esc(t("retry_weak_n", { n: dontKnowN }))}</button>` : ""}
+          <button class="btn primary" id="again">${ic("shuffle", "sm")}${esc(t("practice_again"))}</button>
         </div>
-        <div class="row" style="gap:24px">
-          <div><label class="lbl">題目來源</label><div class="seg" data-k="source"><button data-v="course">本課程考古題</button><button data-v="all">含研究所題</button></div></div>
-          ${student ? `<div><label class="lbl">範圍</label><div class="seg" data-k="mode"><button data-v="all">全部</button><button data-v="new">還沒練過</button><button data-v="dont_know">只練不會的</button></div></div>` : ""}
-          <div><label class="lbl">順序</label><div class="seg" data-k="order"><button data-v="paper">依考卷</button><button data-v="random">隨機</button></div></div>
-        </div>
-        <div class="row"><span class="muted" id="cnt"></span><span class="spacer"></span><button class="btn primary lg" id="start">${ic("play", "sm")}開始練習</button></div>
       </div></div>`;
-    const drawTopics = () => { $("#pt").innerHTML = `<option value="">全部主題</option>` + topicsOf(opt.chapter).map(t => `<option value="${t.id}" ${opt.topic == t.id ? "selected" : ""}>${opt.chapter ? "" : "第 " + t.chapter_id + " 章・"}${esc(t.name)}</option>`).join(""); };
-    const refresh = () => {
-      $$(".seg[data-k]").forEach(s => $$("button", s).forEach(b => b.classList.toggle("on", opt[s.dataset.k] === b.dataset.v)));
-      const n = pick().length;
-      $("#cnt").textContent = n ? `共 ${n} 題` : "沒有符合條件的題目，換個範圍試試";
-      $("#start").disabled = !n;
-      store.set("practice", opt);
-    };
-    $("#pc").onchange = e => { opt.chapter = e.target.value; opt.topic = ""; drawTopics(); refresh(); };
-    $("#pt").onchange = e => { opt.topic = e.target.value; refresh(); };
-    $$(".seg[data-k] button").forEach(b => b.onclick = () => { opt[b.parentElement.dataset.k] = b.dataset.v; refresh(); });
-    $("#start").onclick = () => { const list = pick(); run(opt.order === "random" ? shuffle(list) : list); };
-    drawTopics(); refresh();
-  }
-
-  function run(list) {
-    let i = 0, revealed = false;
-    const result = {};
-    function card() {
-      const e = list[i], img = imgOf(e);
-      revealed = false;
-      page.innerHTML = `<div class="practice">
-        <div class="row" style="margin:16px 0"><button class="btn ghost sm" id="quit">${ic("back", "sm")}結束練習</button><span class="spacer"></span><span class="muted" style="font-variant-numeric:tabular-nums">${i + 1} / ${list.length}</span></div>
-        <div class="progress" style="margin-bottom:16px"><i style="width:${100 * i / list.length}%"></i></div>
-        <div class="card qcard">
-          <div class="qmeta"><span class="pill ${SRC[e.source][1]}">${SRC[e.source][0]}</span><b>${esc(examTitle(e))}</b>${statusPill(e.key)}</div>
-          <div class="chips" style="margin-bottom:14px">${e.topics.map(t => `<span class="pill brand">第 ${t.chapter_id} 章・${esc(t.name)}</span>`).join("")}</div>
-          <pre class="qtext">${esc(examText(e))}</pre>
-          ${img ? `<details class="more" style="margin-top:12px" ${e.text_quality === "image_first" ? "open" : ""}><summary>${ic("file", "sm")}看原始題目（含圖）</summary><img class="figure" src="${img}" alt="原始題目" loading="lazy"></details>` : ""}
-          <div id="reveal" style="margin-top:16px"></div>
-          ${student ? `<div class="answer-bar"><button class="btn hot lg" id="dk">${ic("help", "sm")}不會 <span class="kbd">1</span></button><button class="btn okay lg" id="kn">${ic("check", "sm")}會了 <span class="kbd">2</span></button></div>` : `<div class="answer-bar"><button class="btn lg" id="kn">下一題 ${ic("right", "sm")}</button></div>`}
-          <div class="row" style="margin-top:12px"><button class="btn ghost sm" id="skip">跳過 →</button><span class="spacer"></span>${e.page_id ? `<button class="btn ghost sm" id="toSlide">${ic("book", "sm")}看講義那一頁</button>` : `<button class="btn ghost sm" id="toTopic">${ic("book", "sm")}看這個主題的重點</button>`}</div>
+      bindControls();
+      if ($("#retryWeak")) $("#retryWeak").onclick = () => { mode = "dont_know"; buildPool(); draw(); };
+      if ($("#again")) $("#again").onclick = () => { buildPool(); draw(); };
+      return;
+    }
+    const e = pool[idx], img = imgOf(e), srcMap = getSrcMap();
+    page.innerHTML = `<div class="head"><div><h1>${esc(t("nav_practice"))}</h1><p class="lead">${esc(t("practice_lead"))}</p></div><span class="faint">${esc(t("progress_n", { cur: idx + 1, total: pool.length }))}</span></div>
+      <div class="practice">${controls}<div class="card qcard">
+        <div class="qmeta">
+          <span class="pill ${srcMap[e.source][1]}">${esc(srcMap[e.source][0])}</span>
+          <b>${esc(examTitle(e))}</b>
+          ${e.topics.map(tp => `<span class="pill brand">${esc(t("chapter_unit", { ch: tp.chapter_id }))}・${esc(tp.name)}</span>`).join("")}
+          ${statusPill(e.key)}
         </div>
-        <p class="faint kbd-hint" style="text-align:center;margin-top:12px">空白鍵：看解答・1：不會・2：會了・→：跳過</p></div>`;
-      drawReveal();
-      $("#quit").onclick = done;
-      $("#skip").onclick = next;
-      if ($("#dk")) $("#dk").onclick = () => answer("dont_know");
-      $("#kn").onclick = () => student ? answer("know") : next();
-      if ($("#toSlide")) $("#toSlide").onclick = () => go(`/chapter/${e.chapter_id}?page=${e.page_id}`);
-      if ($("#toTopic")) $("#toTopic").onclick = () => { const t = e.topics[0]; go(`/chapter/${t.chapter_id}?topic=${t.id}`); };
-    }
-    function drawReveal() {
-      const e = list[i], r = $("#reveal");
-      const links = e.links.filter(l => l.source !== "course");
-      if (!revealed) {
-        if (!e.answer && !links.length) { r.innerHTML = `<p class="faint" style="margin:0">這題沒有附解答，可以看原始題目、回講義對照後再自評。</p>`; return; }
-        r.innerHTML = `<button class="btn" id="rv">${ic("eye", "sm")}${e.answer ? "看解答" : "看相似題詳解"} <span class="kbd">空白</span></button>`;
-        $("#rv").onclick = () => { revealed = true; drawReveal(); };
-        return;
-      }
-      r.innerHTML = (e.answer ? `<pre class="qtext ans">${esc(e.answer)}</pre>` : "")
-        + (links.length ? `<p class="faint" style="margin:10px 0 0">${e.source === "course" ? "這題的出題來源／相似題：" : "相關題目："}</p>${links.map(l => `<button class="exam-row" data-e="${l.id}"><div class="et">${ic("link", "sm")}${esc(l.source === "bank" ? l.title + "・" + l.no : l.title)}</div></button>`).join("")}` : "");
-      bindExams(r);
-    }
-    async function answer(res) { await setAttempt(list[i], res); result[list[i].key] = res; next(); }
-    function next() { i++; if (i >= list.length) done(); else card(); }
-    function done() {
-      KEYHANDLER = null;
-      const k = Object.values(result).filter(v => v === "know").length, dkList = list.filter(e => result[e.key] === "dont_know");
-      page.innerHTML = `<div class="practice"><div class="card" style="text-align:center;padding:36px;margin-top:24px">
-        <h1>練習結束</h1><p class="lead">這次作答 ${Object.keys(result).length} 題</p>
-        <div class="grid g2" style="max-width:420px;margin:24px auto"><div><div class="summary-num" style="color:var(--ok)">${k}</div><span class="muted">會了</span></div><div><div class="summary-num" style="color:var(--hot)">${dkList.length}</div><span class="muted">不會</span></div></div>
-        <div class="row" style="justify-content:center">${dkList.length ? `<button class="btn primary" id="again">${ic("refresh", "sm")}再練一次不會的 ${dkList.length} 題</button>` : ""}<button class="btn" id="back">回到設定</button></div></div>
-        ${dkList.length ? `<div class="section"><div class="row-head"><h2>不會的題目</h2><span class="faint">點開看解答，或回講義複習</span></div><div class="card">${dkList.map(examRow).join("")}</div></div>` : ""}</div>`;
-      if ($("#again")) $("#again").onclick = () => run(dkList);
-      $("#back").onclick = setup;
-      bindExams(page);
-    }
-    KEYHANDLER = ev => {
-      if (ev.key === " ") { ev.preventDefault(); if (!revealed && $("#rv") && !$("#rv").disabled) { revealed = true; drawReveal(); } }
-      else if (ev.key === "1" && student) answer("dont_know");
-      else if (ev.key === "2") student ? answer("know") : next();
-      else if (ev.key === "ArrowRight") next();
+        ${e.note ? `<div class="note" style="margin-bottom:14px">${ic("help", "sm")}<span>${esc(e.note)}</span></div>` : ""}
+        <pre class="qtext">${esc(examText(e))}</pre>
+        ${img ? `<details class="more" style="margin-top:12px" ${e.text_quality === "image_first" ? "open" : ""}><summary>${ic("file", "sm")}${esc(t("view_orig_page"))}</summary><img class="figure" src="${img}" alt="${esc(t("orig_exam"))}" loading="lazy"></details>` : ""}
+        <div style="margin-top:14px">
+          ${e.answer ? `<button class="btn" id="pShowAns">${ic("eye", "sm")}${esc(t("show_ans"))}</button><pre class="qtext ans" id="pAns" hidden style="margin-top:10px">${esc(e.answer)}</pre>` : `<p class="faint" style="margin:0">${esc(t("no_ans_hint"))}</p>`}
+        </div>
+        <div class="answer-bar">
+          <button class="btn hot lg" id="pDontKnow">${ic("help")}${esc(t("dont_know"))}</button>
+          <button class="btn okay lg" id="pKnow">${ic("check")}${esc(t("know"))}</button>
+        </div>
+      </div></div>`;
+    bindControls();
+    if ($("#pShowAns")) $("#pShowAns").onclick = () => { $("#pAns").hidden = false; $("#pShowAns").remove(); };
+    const mark = async res => {
+      await setAttempt(e, res);
+      answered += 1;
+      if (res === "know") knowN += 1; else dontKnowN += 1;
+      idx += 1;
+      draw();
     };
-    card();
-  }
-  setup();
+    $("#pDontKnow").onclick = () => mark("dont_know");
+    $("#pKnow").onclick = () => mark("know");
+  };
+  const bindControls = () => {
+    $("#pmode").onchange = () => { mode = $("#pmode").value; if (mode !== "topic") topicId = ""; buildPool(); draw(); };
+    if ($("#ptopic")) $("#ptopic").onchange = () => { topicId = $("#ptopic").value; buildPool(); draw(); };
+    $("#reshuffle").onclick = () => { buildPool(); draw(); };
+  };
+  draw();
 }
 
 // ===================== 歷屆題庫 =====================
-async function viewExams(page) {
+async function viewExams(page, q) {
   const exams = await loadExams();
-  const course = exams.filter(e => e.source === "course"), student = ME.role === "student";
-  const cnt = {};
-  course.forEach(e => e.topics.forEach(t => { cnt[t.id] = cnt[t.id] || { ...t, n: 0 }; cnt[t.id].n++; }));
-  const top = Object.values(cnt).sort((a, b) => b.n - a.n).slice(0, 10), max = top[0]?.n || 1;
-  const chs = [...new Map(exams.flatMap(e => e.topics.map(t => [t.chapter_id, t.chapter_id]))).keys()].sort((a, b) => a - b);
-  const titles = [...new Set(course.map(e => e.exam_title))];
-  const f = store.get("exam_filter", { src: "course", ch: "", paper: "", st: "", kw: "" });
-  page.innerHTML = `
-    <div class="head"><div><h1>歷屆題庫</h1><p class="lead">本課程考古題 ${course.length} 題（${titles.length} 份考卷），研究所考題 ${exams.length - course.length} 題。點題目看解答、原始試卷與出題來源。</p></div>
-      <button class="btn primary" onclick="go('/practice')">${ic("target", "sm")}用練習模式做題</button></div>
-    <details class="card more" style="margin-bottom:16px" open><summary><h2 style="font-size:16px;color:var(--ink)">本課程最常考的主題</h2></summary>
-      ${top.map(t => `<div class="hbar" style="cursor:pointer" data-read="${t.chapter_id}:${t.id}"><span>第 ${t.chapter_id} 章・${esc(t.name)}</span><span class="m"><i style="width:${100 * t.n / max}%;background:var(--hot)"></i></span><b>${t.n} 題</b></div>`).join("")}
-    </details>
-    <div class="card flat" style="margin-bottom:12px;padding:14px"><div class="row">
-      <div class="seg" id="fsrc"><button data-v="course">本課程</button><button data-v="grad">研究所</button><button data-v="">全部</button></div>
-      <select class="field" id="fch"><option value="">全部章節</option>${chs.map(c => `<option value="${c}">第 ${c} 章</option>`).join("")}</select>
-      <select class="field" id="fpaper"><option value="">全部考卷</option>${titles.map(t => `<option>${esc(t)}</option>`).join("")}</select>
-      ${student ? `<select class="field" id="fst"><option value="">全部狀態</option><option value="new">還沒練</option><option value="dont_know">不會</option><option value="know">會了</option></select>` : ""}
-      <input class="field" id="fkw" placeholder="題目關鍵字" style="flex:1;min-width:140px">
-    </div></div>
-    <div class="card pad0"><div class="tablewrap" style="max-height:none"><table><thead><tr><th>出處</th><th class="hide-sm">主題</th><th>題目</th>${student ? "<th>狀態</th>" : ""}</tr></thead><tbody id="tb"></tbody></table></div></div>`;
-  ["fch", "fpaper", "fst", "fkw"].forEach(id => { const el = $("#" + id); if (el) el.value = f[{ fch: "ch", fpaper: "paper", fst: "st", fkw: "kw" }[id]] || ""; });
-  const draw = () => {
-    $$("#fsrc button").forEach(b => b.classList.toggle("on", b.dataset.v === f.src));
-    store.set("exam_filter", f);
-    const kw = f.kw.trim().toLowerCase();
-    const list = exams.filter(e => (!f.src || (f.src === "course" ? e.source === "course" : e.source !== "course"))
-      && (!f.ch || e.topics.some(t => t.chapter_id == f.ch)) && (!f.paper || e.exam_title === f.paper)
-      && (!f.st || (f.st === "new" ? !S.attempts[e.key] : S.attempts[e.key] === f.st))
-      && (!kw || (e.text || "").toLowerCase().includes(kw) || e.topics.some(t => t.name.toLowerCase().includes(kw))));
-    $("#tb").innerHTML = list.slice(0, 300).map(e => `<tr class="click" data-e="${e.id}">
-      <td style="white-space:nowrap"><b>${esc(e.source === "course" ? e.exam_title : (e.label || e.exam_title))}</b><br><span class="faint">${e.source === "course" ? "第 " + esc(e.question_no) + " 題" : e.source === "bank" ? esc(e.question_no) : "講義 p." + e.page_no}</span></td>
-      <td class="hide-sm"><div class="chips">${e.topics.slice(0, 2).map(t => `<span class="pill">${t.chapter_id}・${esc(t.name)}</span>`).join("")}</div></td>
-      <td><div class="clip">${esc(examText(e))}</div></td>${student ? `<td>${statusPill(e.key) || '<span class="faint">—</span>'}</td>` : ""}</tr>`).join("")
-      || `<tr><td colspan="4"><div class="empty">${ic("search")}<h3>沒有符合的題目</h3><p>試試清除篩選條件</p></div></td></tr>`;
-    bindExams($("#tb"));
+  let src = q.get("src") || "all", ch = q.get("ch") || "", st = q.get("st") || "", kw = (q.get("q") || "").trim().toLowerCase();
+  const render = () => {
+    const filtered = exams.filter(e => {
+      if (src !== "all" && e.source !== src) return false;
+      if (ch && !e.topics.some(item => String(item.chapter_id) === String(ch))) return false;
+      if (st && S.attempts[e.key] !== st) return false;
+      if (kw && !(`${examTitle(e)} ${e.text || ""} ${e.topics.map(item => item.name).join(" ")}`).toLowerCase().includes(kw)) return false;
+      return true;
+    });
+    page.innerHTML = `<div class="head"><div><h1>${esc(t("nav_exams"))}</h1><p class="lead">${esc(t("exams_lead", { n: exams.length }))}</p></div></div>
+      <div class="card" style="margin-bottom:16px"><div class="row" style="gap:10px">
+        <div class="seg" id="srcSeg">
+          <button data-s="all" class="${src === "all" ? "on" : ""}">${esc(t("all_n", { n: exams.length }))}</button>
+          <button data-s="course" class="${src === "course" ? "on" : ""}">${esc(t("course_n", { n: exams.filter(x => x.source === "course").length }))}</button>
+          <button data-s="bank" class="${src === "bank" ? "on" : ""}">${esc(t("bank_n", { n: exams.filter(x => x.source === "bank").length }))}</button>
+        </div>
+        <select class="field" id="fch"><option value="">${esc(t("all_chapters_opt"))}</option>${Array.from({ length: 9 }, (_, i) => i + 1).map(n => `<option value="${n}" ${String(ch) === String(n) ? "selected" : ""}>${esc(t("chapter_unit", { ch: n }))}</option>`).join("")}</select>
+        ${ME.role === "student" ? `<select class="field" id="fst"><option value="">${esc(t("all_status_opt"))}</option><option value="know" ${st === "know" ? "selected" : ""}>${esc(t("know"))}</option><option value="dont_know" ${st === "dont_know" ? "selected" : ""}>${esc(t("dont_know"))}</option></select>` : ""}
+        <input class="field" id="fkw" value="${esc(kw)}" placeholder="${esc(t("filter_kw_ph"))}" style="flex:1;min-width:160px">
+      </div></div>
+      <div class="card pad0">${filtered.length ? filtered.map(examRow).join("") : `<div class="empty">${ic("list")}<h3>${esc(t("no_matching_exams"))}</h3><p>${esc(t("no_matching_exams_desc"))}</p></div>`}</div>`;
+    $$("#srcSeg button").forEach(b => b.onclick = () => { src = b.dataset.s; render(); });
+    $("#fch").onchange = () => { ch = $("#fch").value; render(); };
+    if ($("#fst")) $("#fst").onchange = () => { st = $("#fst").value; render(); };
+    $("#fkw").oninput = () => { kw = $("#fkw").value.trim().toLowerCase(); render(); };
+    bindExams(page);
   };
-  $$("#fsrc button").forEach(b => b.onclick = () => { f.src = b.dataset.v; draw(); });
-  $("#fch").onchange = e => { f.ch = e.target.value; draw(); };
-  $("#fpaper").onchange = e => { f.paper = e.target.value; draw(); };
-  if ($("#fst")) $("#fst").onchange = e => { f.st = e.target.value; draw(); };
-  $("#fkw").oninput = e => { f.kw = e.target.value; draw(); };
-  bindNav(page); draw();
+  render();
 }
 
 // ===================== 搜尋 =====================
 async function viewSearch(page, query) {
-  $("#q").value = query;
-  if (!query) { page.innerHTML = `<div class="empty">${ic("search")}<h3>搜尋講義與考題</h3><p>中英文都可以，例如「AVL 旋轉」「row major」「合併排序」</p></div>`; return; }
-  const { results } = await api("/api/search?q=" + encodeURIComponent(query));
-  const slides = results.filter(r => !r.exam_id), exams = results.filter(r => r.exam_id);
-  const item = r => `<button class="exam-row" ${r.exam_id ? `data-e="${r.exam_id}"` : `data-page="${r.chapter_id}:${r.page_id}"`} style="padding:14px 18px">
-      <div class="et">${r.exam_id ? '<span class="pill hot">考題</span>' : r.kind === "exam" ? '<span class="pill warn">研究所題</span>' : '<span class="pill brand">講義</span>'}${esc(r.title || "(無標題)")}</div>
-      <div class="faint">第 ${r.chapter_id} 章・${esc(r.topic || "")}${r.page_no ? "・p." + r.page_no : ""}</div><div class="clip">${esc(r.snippet)}</div></button>`;
-  page.innerHTML = `<div class="head"><div><h1>「${esc(query)}」的搜尋結果</h1><p class="lead">${results.length ? `講義 ${slides.length} 頁、考題 ${exams.length} 題` : ""}</p></div></div>
-    ${results.length ? `<div class="grid g2" style="align-items:start">
-      <div><h2 style="margin-bottom:10px">講義</h2><div class="card pad0">${slides.map(item).join("") || '<p class="empty">沒有相關講義頁</p>'}</div></div>
-      <div><h2 style="margin-bottom:10px">考題</h2><div class="card pad0">${exams.map(item).join("") || '<p class="empty">沒有相關考題</p>'}</div></div></div>`
-      : `<div class="empty">${ic("search")}<h3>講義和考題裡都找不到「${esc(query)}」</h3><p>換個說法試試，例如用英文術語。這次搜尋會匿名回報給老師，讓老師知道大家在找什麼。</p></div>`}`;
+  if ($("#q")) $("#q").value = query;
+  const r = await api("/api/search?q=" + encodeURIComponent(query));
+  const items = r.results || [];
+  page.innerHTML = `<div class="head"><div><h1>${esc(t("search_heading", { q: query }))}</h1><p class="lead">${esc(t("search_found_n", { n: items.length }))}</p></div></div>
+    <div class="card pad0">${items.length ? items.map(it => {
+      if (it.kind === "exam") return examRow(it);
+      if (it.kind === "page") return `<button class="exam-row" data-go="/chapter/${it.chapter_id}?page=${it.id}"><div class="et"><span class="pill brand">${esc(t("badge_slide"))}</span>${esc(t("search_page_label", { ch: it.chapter_id, page: it.page_no, title: it.title ? "・" + it.title : "" }))}</div><div class="clip">${esc(it.snippet || "")}</div></button>`;
+      return `<button class="exam-row" data-go="/chapter/${it.chapter_id}?topic=${it.id}"><div class="et"><span class="pill">${esc(t("badge_topic"))}</span>${esc(t("search_topic_label", { ch: it.chapter_id, name: it.name }))}</div><div class="clip">${esc(it.snippet || "")}</div></button>`;
+    }).join("") : `<div class="empty">${ic("search")}<h3>${esc(t("no_search_title"))}</h3><p>${esc(t("no_search_desc"))}</p></div>`}</div>`;
   bindExams(page);
-  $$("[data-page]", page).forEach(b => b.onclick = () => { const [c, p] = b.dataset.page.split(":"); go(`/chapter/${c}?page=${p}`); });
+  $$("[data-go]", page).forEach(b => b.onclick = () => go(b.dataset.go));
 }
 
-// ===================== 老師：卡關總覽 =====================
-function meter(v) {
-  const c = v >= 40 ? "var(--hot)" : v >= 20 ? "var(--warn)" : "var(--brand)";
-  return `<div class="meter"><span class="m"><i style="width:${Math.min(100, v)}%;background:${c}"></i></span><b style="color:${c}">${v}</b></div>`;
+// ===================== 教師端 =====================
+function daysBar(cur) {
+  return `<div class="seg" id="dseg">${[[7, t("days_7")], [30, t("days_30")], [0, t("days_all")]].map(([d, lbl]) => `<button data-d="${d}" class="${cur === d ? "on" : ""}">${esc(lbl)}</button>`).join("")}</div>`;
 }
-const DAYS = [["7", "近 7 天"], ["30", "近 30 天"], ["", "全部"]];
 async function viewDash(page) {
-  const d = await api("/api/t/dashboard" + (S.days ? "?days=" + S.days : ""));
-  const o = d.overview, noData = !o.views && !o.practiced;
-  const topics = d.topics.filter(t => t.viewers > 0 || t.practice_dont_know > 0);
-  let sort = { k: "index", dir: -1 }, chf = "";
-  const pct = o.practiced ? Math.round(100 * o.dont_know / o.practiced) : 0;
-  page.innerHTML = `
-    <div class="head"><div><h1>卡關總覽</h1><p class="lead">從學生的翻頁、停留時間、「看不懂」標記與考古題自評，找出需要加強的主題。</p></div>
-      <div class="row"><div class="seg" id="days">${DAYS.map(([v, t]) => `<button data-v="${v}" class="${String(S.days || "") === v ? "on" : ""}">${t}</button>`).join("")}</div>
-      <a class="btn" href="/api/t/export.csv?token=${encodeURIComponent(TOKEN)}${S.days ? "&days=" + S.days : ""}">${ic("download", "sm")}匯出 CSV</a></div></div>
-    ${ME.default_pw ? `<div class="note" style="margin-bottom:12px">${ic("help", "sm")}<span>還在用預設密碼，請到 <a href="#/t/settings">設定</a> 修改。</span></div>` : ""}
-    ${o.demo_users ? `<div class="note info" style="margin-bottom:12px">${ic("help", "sm")}<span>目前包含 ${o.demo_users} 位示範學生的模擬資料，正式使用前請到 <a href="#/t/settings">設定</a> 清除。</span></div>` : ""}
+  const qd = S.days ? `?days=${S.days}` : "";
+  const d = await api("/api/t/dashboard" + qd);
+  const ov = d.overview;
+  page.innerHTML = `<div class="head"><div><h1>${esc(t("nav_dash"))}</h1><p class="lead">${esc(t("dash_lead", { sec: d.long_dwell }))}</p></div>
+    <div class="row">${daysBar(S.days)}<a class="btn sm" href="/api/t/export.csv${qd}" download>${ic("download", "sm")}${esc(t("export_csv"))}</a></div></div>
     <div class="grid g4">
-      <div class="card kpi"><div class="k">${ic("users", "sm")}使用的學生</div><div class="v">${o.students}</div></div>
-      <div class="card kpi"><div class="k">${ic("clock", "sm")}閱讀時數</div><div class="v">${(o.minutes / 60).toFixed(1)}<small style="font-size:14px"> 小時</small></div><div class="s">翻頁 ${o.views.toLocaleString()} 次</div></div>
-      <div class="card kpi"><div class="k">${ic("help", "sm")}「看不懂」標記</div><div class="v" style="color:var(--hot)">${o.stuck}</div></div>
-      <div class="card kpi"><div class="k">${ic("target", "sm")}考古題練習</div><div class="v">${o.practiced}</div><div class="s">其中 ${pct}% 自評不會</div></div>
+      <div class="card kpi"><div class="k">${ic("users", "sm")}${esc(t("kpi_active"))}</div><div class="v">${ov.active_students}</div><div class="s">${esc(t("kpi_active_sub", { n: ov.total_students }))}</div></div>
+      <div class="card kpi"><div class="k">${ic("help", "sm")}${esc(t("kpi_stuck"))}</div><div class="v">${ov.stuck_clicks}</div><div class="s">${esc(t("kpi_stuck_sub", { n: ov.stuck_students }))}</div></div>
+      <div class="card kpi"><div class="k">${ic("clock", "sm")}${esc(t("kpi_mins"))}</div><div class="v">${ov.total_minutes}</div><div class="s">${esc(t("kpi_mins_unit"))}</div></div>
+      <div class="card kpi"><div class="k">${ic("target", "sm")}${esc(t("kpi_att"))}</div><div class="v">${ov.attempts}</div><div class="s">${esc(t("kpi_att_sub", { know: ov.know, dk: ov.dont_know }))}</div></div>
     </div>
-    ${noData ? `<div class="card empty" style="margin-top:16px">${ic("chart")}<h3>這段期間還沒有學生使用紀錄</h3><p>可以切換到「全部」，或到「設定」產生示範資料看看效果。</p><button class="btn primary" id="demo">產生 30 位示範學生</button></div>` : `
-    ${d.tips.length ? `<div class="section"><div class="row-head"><h2>需要關注</h2><span class="faint">依卡關指數自動產生</span></div>
-      <div class="grid g3">${d.tips.slice(0, 3).map(t => `<div class="card alert-card">${t.topic_id ? `<span class="faint">第 ${t.chapter_id} 章</span>` : ""}<p style="margin:0">${esc(t.text)}</p>${t.topic_id ? `<div><button class="btn sm" data-topic="${t.topic_id}">看細節 ${ic("right", "sm")}</button></div>` : ""}</div>`).join("")}</div></div>` : ""}
-    <div class="section"><div class="row-head"><h2>主題卡關排行</h2><select class="field" id="chf" style="padding:6px 10px"><option value="">全部章節</option>${d.chapters.map(c => `<option value="${c.id}">第 ${c.id} 章</option>`).join("")}</select></div>
-      <div class="card pad0"><div class="tablewrap"><table><thead><tr>
-        <th class="sortable" data-k="name">主題</th><th class="sortable" data-k="index">卡關指數</th><th class="sortable num" data-k="viewers">看過</th><th class="sortable num" data-k="stuck_users">看不懂</th>
-        <th class="sortable num hide-sm" data-k="practice_dont_know">練習不會</th><th class="sortable num hide-sm" data-k="avg_minutes">分鐘/人</th><th class="sortable num" data-k="exams">考過</th></tr></thead><tbody id="ttb"></tbody></table></div></div>
-      <p class="faint">卡關指數 =（按「看不懂」的人數 + 0.5 × 停留超過 ${d.long_dwell} 秒的人數）÷ 看過的人數，換算成 0–100。用人數計算，同一個人重複按不會灌分。點一列看該主題每一頁的狀況。</p></div>
-    <div class="grid g2 section">
-      <div><div class="row-head"><h2>最多人「不會」的考古題</h2></div><div class="card pad0">${d.hard_exams.length ? `<table><tbody>${d.hard_exams.slice(0, 8).map(x => `<tr class="click" data-e="${x.id}"><td><b>${esc(x.source === "course" ? x.exam_title + " 第 " + x.question_no + " 題" : (x.label || x.exam_title) + "・" + (x.question_no || ""))}</b><br><span class="faint">${esc(x.topic || "")}</span></td><td class="num"><span class="pill hot">${x.dont_know} 人不會</span></td></tr>`).join("")}</tbody></table>` : '<p class="empty">還沒有練習紀錄</p>'}</div></div>
-      <div><div class="row-head"><h2>學生在搜尋什麼</h2></div><div class="card"><h3 style="margin-bottom:8px">熱門搜尋</h3><div class="chips">${d.searches.top.slice(0, 12).map(([q, n]) => `<span class="pill">${esc(q)} ×${n}</span>`).join("") || '<span class="faint">無</span>'}</div>
-        <h3 style="margin:16px 0 8px">找不到結果（講義可能沒涵蓋）</h3><div class="chips">${d.searches.no_result.slice(0, 10).map(([q, n]) => `<span class="pill hot">${esc(q)} ×${n}</span>`).join("") || '<span class="faint">無</span>'}</div></div></div>
-    </div>
-    <div class="grid g2 section">
-      <div><div class="row-head"><h2>各章閱讀時間</h2></div><div class="card">${(() => { const m = Math.max(1, ...d.chapters.map(c => c.minutes)); return d.chapters.map(c => `<div class="hbar"><span>第 ${c.id} 章 ${esc(c.title.split(" ")[0])}</span><span class="m"><i style="width:${100 * c.minutes / m}%"></i></span><span class="faint" style="text-align:right">${Math.round(c.minutes)} 分</span></div>`).join(""); })()}</div></div>
-      <div><div class="row-head"><h2>最卡的講義頁</h2></div><div class="card pad0"><table><tbody>${d.pages.slice(0, 6).map(p => `<tr class="click" data-pg="${p.chapter_id}:${p.id}"><td style="width:76px"><img class="thumb" loading="lazy" src="/pages/${p.image}" alt=""></td><td><b>第 ${p.chapter_id} 章 p.${p.page_no}</b><br><span class="faint">${esc(p.topic || "")}</span></td><td>${meter(p.index)}</td></tr>`).join("")}</tbody></table></div></div>
-    </div>`}`;
-  $$("#days button").forEach(b => b.onclick = () => { S.days = b.dataset.v ? +b.dataset.v : null; route(); });
-  if ($("#demo")) $("#demo").onclick = async () => { $("#demo").disabled = true; $("#demo").textContent = "產生中…"; await api("/api/t/demo", {}); S.days = null; toast("已產生示範資料"); route(); };
-  if (noData) return;
-  const drawTable = () => {
-    const list = topics.filter(t => !chf || t.chapter_id == chf).sort((a, b) => {
-      const x = a[sort.k], y = b[sort.k];
-      return (typeof x === "string" ? x.localeCompare(y) : x - y) * sort.dir || b.viewers - a.viewers;
-    });
-    $$("th.sortable").forEach(th => th.innerHTML = th.textContent.replace(/[ ↑↓]+$/, "") + (th.dataset.k === sort.k ? (sort.dir < 0 ? " ↓" : " ↑") : ""));
-    $("#ttb").innerHTML = list.map(t => `<tr class="click" data-topic="${t.id}"><td><b>${esc(t.name)}</b><br><span class="faint">第 ${t.chapter_id} 章</span></td><td>${meter(t.index)}</td><td class="num">${t.viewers}</td><td class="num">${t.stuck_users}</td><td class="num hide-sm">${t.practice_dont_know || "—"}</td><td class="num hide-sm">${t.avg_minutes}</td><td class="num">${t.exams ? `<span class="pill hot">${t.exams}</span>` : "—"}</td></tr>`).join("")
-      || `<tr><td colspan="7" class="empty">這一章還沒有資料</td></tr>`;
-    $$("#ttb [data-topic]").forEach(r => r.onclick = () => topicDrawer(+r.dataset.topic));
-  };
-  $$("th.sortable").forEach(th => th.onclick = () => { sort = { k: th.dataset.k, dir: sort.k === th.dataset.k ? -sort.dir : (th.dataset.k === "name" ? 1 : -1) }; drawTable(); });
-  $("#chf").onchange = e => { chf = e.target.value; drawTable(); };
-  $$(".alert-card [data-topic]").forEach(b => b.onclick = () => topicDrawer(+b.dataset.topic));
-  $$("[data-pg]").forEach(r => r.onclick = () => { const [c, p] = r.dataset.pg.split(":"); go(`/chapter/${c}?page=${p}`); });
-  bindExams(page);
-  drawTable();
+    ${d.tips && d.tips.length ? `<div class="section"><div class="row-head"><h2>${esc(t("tips_heading"))}</h2></div><div class="grid g2">${d.tips.map(tip => `<div class="card alert-card"><b>${esc(tip.title)}</b><span class="muted">${esc(tip.detail)}</span></div>`).join("")}</div></div>` : ""}
+    <div class="section"><div class="row-head"><h2>${esc(t("hot_topics_heading"))}</h2><span class="faint">${esc(t("hot_topics_hint"))}</span></div>
+      <div class="card pad0 tablewrap"><table><thead><tr><th>${esc(t("th_ch_topic"))}</th><th class="num">${esc(t("th_seen"))}</th><th class="num">${esc(t("th_stuck"))}</th><th class="num">${esc(t("th_long"))}</th><th class="num">${esc(t("th_mins"))}</th><th>${esc(t("th_index"))}</th></tr></thead><tbody>
+      ${d.topics.slice(0, 15).map(tp => {
+        const w = Math.min(100, Math.round(tp.index));
+        const col = tp.index >= 50 ? "var(--hot)" : tp.index >= 25 ? "var(--warn)" : "var(--brand)";
+        return `<tr class="click" data-td="${tp.id}"><td><b>${esc(tp.name)}</b><div class="faint">${esc(t("chapter_unit", { ch: tp.chapter_id }))}</div></td><td class="num">${tp.viewers}</td><td class="num">${tp.stuck_users}</td><td class="num">${tp.long_users}</td><td class="num">${tp.minutes}</td><td><div class="meter"><div class="m"><i style="width:${w}%;background:${col}"></i></div><b>${tp.index}</b></div></td></tr>`;
+      }).join("")}</tbody></table></div></div>
+    <div class="section"><div class="row-head"><h2>${esc(t("stuck_slides_heading"))}</h2></div>
+      <div class="card pad0 tablewrap"><table><thead><tr><th>${esc(t("th_slide"))}</th><th>${esc(t("th_ch_topic"))}</th><th class="num">${esc(t("th_stuck"))}</th><th class="num">${esc(t("th_seen"))}</th><th class="num">${esc(t("th_avg_sec"))}</th></tr></thead><tbody>
+      ${d.pages.filter(p => p.stuck_users > 0).slice(0, 10).map(p => `<tr class="click" data-go="/chapter/${p.chapter_id}?page=${p.id}"><td><img class="thumb" src="/pages/${esc(p.image)}" alt=""></td><td><b>${esc(t("slide_row_title", { ch: p.chapter_id, page: p.page_no }))}</b><div class="faint">${esc(p.topic || p.title || "")}</div></td><td class="num"><span class="pill hot">${esc(t("people_n", { n: p.stuck_users }))}</span></td><td class="num">${p.viewers}</td><td class="num">${p.avg_sec}s</td></tr>`).join("")}</tbody></table></div></div>`;
+  $$("#dseg button").forEach(b => b.onclick = () => { S.days = +b.dataset.d; viewDash(page); });
+  $$("[data-td]", page).forEach(tr => tr.onclick = () => openTopicDetail(+tr.dataset.td));
+  $$("[data-go]", page).forEach(tr => tr.onclick = () => go(tr.dataset.go));
 }
-async function topicDrawer(tid) {
-  const d = await api(`/api/t/topic/${tid}` + (S.days ? "?days=" + S.days : ""));
-  const t = d.topic;
+async function openTopicDetail(tid) {
+  const qd = S.days ? `?days=${S.days}` : "";
+  const d = await api(`/api/t/topic/${tid}${qd}`);
   const o = overlay(`
-    <div class="dh"><div style="flex:1"><span class="faint">第 ${t.chapter_id} 章 ${esc(t.chapter)}</span><h2>${esc(t.name)}</h2></div><button class="btn ghost iconbtn" data-close aria-label="關閉">${ic("x")}</button></div>
+    <div class="dh"><b style="flex:1">${esc(d.topic.name)}</b><button class="btn ghost iconbtn" data-close aria-label="${esc(t("close"))}">${ic("x")}</button></div>
     <div class="db">
-      <div class="grid g4">
-        <div class="kpi card flat"><div class="k">卡關指數</div><div class="v">${t.index ?? 0}</div></div>
-        <div class="kpi card flat"><div class="k">看不懂</div><div class="v">${t.stuck_users ?? 0}<small style="font-size:13px"> / ${t.viewers ?? 0} 人</small></div></div>
-        <div class="kpi card flat"><div class="k">練習不會</div><div class="v">${t.practice_dont_know ?? 0}<small style="font-size:13px"> 人</small></div></div>
-        <div class="kpi card flat"><div class="k">本課程考過</div><div class="v">${t.exams ?? 0}<small style="font-size:13px"> 題</small></div></div>
-      </div>
-      ${d.pages.length ? `<div><h3 style="margin-bottom:8px">每一頁的狀況</h3><div class="card pad0 flat"><table><thead><tr><th>頁</th><th>卡關指數</th><th class="num">看不懂</th><th class="num">平均停留</th></tr></thead><tbody>
-        ${d.pages.map(p => `<tr class="click" data-pg="${p.chapter_id}:${p.id}"><td><div class="row" style="flex-wrap:nowrap"><img class="thumb" loading="lazy" src="/pages/${p.image}" alt=""><span>p.${p.page_no}<br><span class="faint">${esc((p.title || "").slice(0, 24))}</span></span></div></td><td>${meter(p.index)}</td><td class="num">${p.stuck_users}</td><td class="num">${Math.round(p.avg_dwell)} 秒</td></tr>`).join("")}</tbody></table></div></div>`
-      : '<p class="muted">這個主題沒有講義頁，或這段期間沒人看過。</p>'}
-      ${d.hard_exams.length ? `<div><h3 style="margin-bottom:8px">學生自評不會的考題</h3>${d.hard_exams.map(x => `<button class="exam-row" data-e="${x.id}"><div class="et">${esc(x.source === "course" ? x.exam_title + " 第 " + x.question_no + " 題" : (x.label || x.exam_title) + "・" + (x.question_no || ""))}<span class="pill hot">${x.dont_know} 人不會</span><span class="pill ok">${x.know} 人會</span></div></button>`).join("")}</div>` : ""}
-      <div class="row"><button class="btn primary" id="openCh">${ic("book", "sm")}打開這個主題的講義</button></div>
-    </div>`, "drawer");
-  $$("[data-pg]", o).forEach(r => r.onclick = () => { const [c, p] = r.dataset.pg.split(":"); closeOverlay(); go(`/chapter/${c}?page=${p}`); });
-  $("#openCh", o).onclick = () => { closeOverlay(); go(`/chapter/${t.chapter_id}?topic=${t.id}`); };
-  bindExams(o);
-}
-
-async function viewStudents(page) {
-  const { students } = await api("/api/t/students" + (S.days ? "?days=" + S.days : ""));
-  page.innerHTML = `<div class="head"><div><h1>學生</h1><p class="lead">個人資料只有老師看得到；學生端只顯示匿名統計（至少 3 人）。</p></div>
-    <input class="field" id="sf2" placeholder="搜尋學號或姓名" style="min-width:220px"></div>
-    <div class="card pad0"><div class="tablewrap" style="max-height:none"><table><thead><tr><th>學號</th><th>姓名</th><th class="num">已讀頁數</th><th class="num">閱讀分鐘</th><th class="num">看不懂</th><th class="num">練習（不會）</th><th class="hide-sm">最後使用</th></tr></thead><tbody id="stb"></tbody></table></div></div>`;
-  const draw = kw => {
-    const l = students.filter(s => !kw || (s.student_no + (s.name || "")).toLowerCase().includes(kw.toLowerCase()));
-    $("#stb").innerHTML = l.map(s => `<tr><td>${esc(s.student_no)} ${s.is_demo ? '<span class="pill">示範</span>' : ""}</td><td>${esc(s.name || "")}</td><td class="num">${s.pages}</td><td class="num">${s.minutes}</td><td class="num">${s.stuck ? `<span class="pill hot">${s.stuck}</span>` : 0}</td><td class="num">${s.practiced}${s.dont_know ? `（${s.dont_know}）` : ""}</td><td class="faint hide-sm">${esc(s.last_seen || "—")}</td></tr>`).join("")
-      || `<tr><td colspan="7"><div class="empty">${ic("users")}<h3>還沒有學生</h3><p>學生輸入學號登入後就會出現在這裡。</p></div></td></tr>`;
+      <div class="row"><span class="pill brand">${esc(t("chapter_unit", { ch: d.topic.chapter_id }))}</span><span class="faint">${esc(t("topic_idx_label", { idx: d.summary.index }))}</span><span class="spacer"></span><button class="btn sm" id="goReader">${ic("book", "sm")}${esc(t("open_slides_btn"))}</button></div>
+      <h3>${esc(t("per_page_heading"))}</h3>
+      <div class="tablewrap"><table><thead><tr><th>${esc(t("th_page_no"))}</th><th class="num">${esc(t("th_seen"))}</th><th class="num">${esc(t("th_stuck"))}</th><th class="num">${esc(t("th_long"))}</th><th class="num">${esc(t("th_avg_s"))}</th></tr></thead><tbody>
+        ${d.pages.map(p => `<tr><td>${esc(t("page_unit", { page: p.page_no }))}</td><td class="num">${p.viewers}</td><td class="num">${p.stuck_users}</td><td class="num">${p.long_users}</td><td class="num">${p.avg_sec}</td></tr>`).join("")}
+      </tbody></table></div>
+      <h3>${esc(t("add_note_heading"))}</h3>
+      <form class="row" id="kpForm"><input class="field" id="kpTxt" placeholder="${esc(t("add_note_ph"))}" style="flex:1"><button class="btn primary sm">${ic("plus", "sm")}${esc(t("add_btn"))}</button></form>
+    </div>`);
+  $("#goReader", o).onclick = () => { closeOverlay(); go(`/chapter/${d.topic.chapter_id}?topic=${tid}`); };
+  $("#kpForm", o).onsubmit = async ev => {
+    ev.preventDefault();
+    const content = $("#kpTxt", o).value.trim();
+    if (!content) return;
+    await api("/api/t/keypoint", { topic_id: tid, content });
+    toast(t("toast_note_added"));
+    closeOverlay();
+    openTopicDetail(tid);
   };
-  $("#sf2").oninput = e => draw(e.target.value);
-  draw("");
 }
-
+async function viewStudents(page) {
+  const qd = S.days ? `?days=${S.days}` : "";
+  const d = await api("/api/t/students" + qd);
+  page.innerHTML = `<div class="head"><div><h1>${esc(t("nav_students"))}</h1><p class="lead">${esc(t("students_lead"))}</p></div>${daysBar(S.days)}</div>
+    <div class="card pad0 tablewrap"><table><thead><tr><th>${esc(t("th_sno"))}</th><th>${esc(t("th_name"))}</th><th class="num">${esc(t("th_read_pages"))}</th><th class="num">${esc(t("th_mins"))}</th><th class="num">${esc(t("th_stuck"))}</th><th class="num">${esc(t("th_practice_kd"))}</th><th>${esc(t("th_last_seen"))}</th></tr></thead><tbody>
+      ${d.students.map(s => `<tr><td><b>${esc(s.student_no)}</b></td><td>${esc(s.name || "—")}</td><td class="num">${s.seen_pages}</td><td class="num">${s.minutes}</td><td class="num">${s.stuck_clicks}</td><td class="num">${s.know} / ${s.dont_know}</td><td class="faint">${esc(s.last_seen || "—")}</td></tr>`).join("")}
+    </tbody></table></div>`;
+  $$("#dseg button").forEach(b => b.onclick = () => { S.days = +b.dataset.d; viewStudents(page); });
+}
 async function viewPoints(page) {
-  const { chapters } = await api("/api/chapters");
-  const cid = S.pchap || chapters[0].id;
-  const d = await api("/api/chapter/" + cid);
-  page.innerHTML = `<div class="head"><div><h1>重點管理</h1><p class="lead">預設重點由講義整理而來。老師新增的重點會以綠色標示，學生端立即看得到。</p></div>
-    <select class="field" id="pc">${chapters.map(c => `<option value="${c.id}" ${c.id === cid ? "selected" : ""}>第 ${c.id} 章 ${esc(c.title)}</option>`).join("")}</select></div>
-    <div class="stack">${d.topics.map(t => `<div class="card"><div class="row" style="margin-bottom:10px"><h2>${esc(t.name)}</h2>${t.first_page ? `<span class="faint">p.${t.first_page}–${t.last_page}</span>` : ""}${t.course_exams ? `<span class="pill hot">考過 ${t.course_exams} 題</span>` : ""}</div>
-      <ul class="points" style="margin-bottom:12px">${t.points.map(k => `<li class="${k.source === "teacher" ? "teacher" : ""}"><span>${esc(k.content)}</span> <button class="btn ghost sm" data-del="${k.id}" aria-label="刪除">${ic("trash", "sm")}</button></li>`).join("")}</ul>
-      <form class="row" data-t="${t.id}"><input class="field" style="flex:1" placeholder="補充一條重點，例如「這題常考，注意 LR 旋轉的順序」"><button class="btn primary">${ic("plus", "sm")}新增</button></form></div>`).join("")}</div>`;
-  $("#pc").onchange = e => { S.pchap = +e.target.value; route(); };
-  $$("[data-del]").forEach(b => b.onclick = async () => { if (!confirm("確定刪除這條重點？")) return; await api("/api/t/keypoint", { delete: +b.dataset.del }); toast("已刪除"); route(); });
-  $$("form[data-t]").forEach(f => f.onsubmit = async e => { e.preventDefault(); const v = $("input", f).value.trim(); if (!v) return; await api("/api/t/keypoint", { topic_id: +f.dataset.t, content: v }); toast("已新增，學生端會看到"); route(); });
+  const chs = (await api("/api/chapters")).chapters;
+  const details = await Promise.all(chs.map(c => api("/api/chapter/" + c.id)));
+  let selCid = chs[0] ? chs[0].id : 1;
+  const render = () => {
+    const chData = details.find(x => x.chapter.id === +selCid) || details[0];
+    page.innerHTML = `<div class="head"><div><h1>${esc(t("nav_points"))}</h1><p class="lead">${esc(t("points_lead"))}</p></div>
+      <select class="field" id="pch">${chs.map(c => `<option value="${c.id}" ${c.id === chData.chapter.id ? "selected" : ""}>${esc(t("chapter_unit", { ch: c.id }))}・${esc(c.title)}</option>`).join("")}</select></div>
+      <div class="stack">${chData.topics.map(tp => `
+        <div class="card">
+          <div class="row-head" style="margin-bottom:8px"><h3>${esc(tp.name)}</h3><span class="faint">${esc(t("n_points", { n: tp.points.length }))}</span></div>
+          ${tp.points.length ? `<ul class="points" style="margin-bottom:12px">${tp.points.map(k => `<li class="${k.source === "teacher" ? "teacher" : ""}">${esc(k.content)}${k.source === "teacher" ? ` <button class="btn ghost iconbtn" style="width:24px;height:24px;display:inline-flex" data-del="${k.id}" title="${esc(t("del_btn_title"))}">${ic("trash", "sm")}</button>` : ""}</li>`).join("")}</ul>` : `<p class="faint" style="margin:0 0 12px">${esc(t("no_points_yet"))}</p>`}
+          <form class="row" data-add="${tp.id}"><input class="field" placeholder="${esc(t("add_point_ph"))}" style="flex:1"><button class="btn sm">${ic("plus", "sm")}${esc(t("add_btn"))}</button></form>
+        </div>`).join("")}</div>`;
+    $("#pch").onchange = () => { selCid = +$("#pch").value; render(); };
+    $$("[data-del]", page).forEach(b => b.onclick = async () => { await api("/api/t/keypoint", { delete: +b.dataset.del }); toast(t("toast_deleted")); viewPoints(page); });
+    $$("[data-add]", page).forEach(f => f.onsubmit = async ev => {
+      ev.preventDefault();
+      const inp = $("input", f);
+      if (!inp.value.trim()) return;
+      await api("/api/t/keypoint", { topic_id: +f.dataset.add, content: inp.value.trim() });
+      toast(t("toast_note_added"));
+      viewPoints(page);
+    });
+  };
+  render();
 }
-
-async function viewSettings(page) {
-  const d = await api("/api/t/dashboard");
-  page.innerHTML = `<div class="head"><div><h1>設定</h1></div></div>
-    <div class="grid g2" style="align-items:start">
-      <form class="card stack" id="pw"><h2>修改教師密碼</h2><div><label class="lbl" for="np">新密碼（至少 6 個字元）</label><input class="field" style="width:100%" type="password" id="np" autocomplete="new-password"></div><div><button class="btn primary">儲存</button></div></form>
-      <div class="card stack"><h2>示範資料</h2><p class="muted" style="margin:0">產生 30 位模擬學生三週內的閱讀、看不懂與練習紀錄，方便展示儀表板。不會影響真實學生的資料。</p>
-        <div class="row">${d.overview.demo_users ? `<span class="pill">目前有 ${d.overview.demo_users} 位示範學生</span><button class="btn hot" id="clr">${ic("trash", "sm")}清除示範資料</button>` : `<button class="btn primary" id="gen">${ic("sparkle", "sm")}產生示範資料</button>`}</div></div>
-      <div class="card stack"><h2>同學怎麼連線？</h2><p class="muted" style="margin:0">雙擊「啟動(手機同網路也能連).bat」，黑色視窗會顯示一個網址（例如 http://192.168.1.20:8765），同一個 Wi-Fi 的同學用手機或電腦打開就能用。</p></div>
-      <div class="card stack"><h2>更新講義或考卷</h2><p class="muted" style="margin:0">把 PDF 放進「講義」或「考古題」資料夾，雙擊「匯入講義.bat」。學生的使用紀錄會保留。</p></div>
+function viewSettings(page) {
+  page.innerHTML = `<div class="head"><div><h1>${esc(t("nav_settings"))}</h1></div></div>
+    <div class="grid g2">
+      <div class="card"><h2>${esc(t("change_pw_heading"))}</h2><p class="muted" style="margin:4px 0 14px">${esc(t("pw_rule", { def: ME.default_pw ? t("pw_default_tag") : "" }))}</p>
+        <form class="stack" id="pwForm"><input class="field" type="password" id="npw" placeholder="${esc(t("new_pw_ph"))}" required><button class="btn primary">${esc(t("update_pw_btn"))}</button></form>
+      </div>
+      <div class="card"><h2>${esc(t("demo_heading"))}</h2><p class="muted" style="margin:4px 0 14px">${esc(t("demo_desc"))}</p>
+        <div class="row"><button class="btn" id="mkDemo">${ic("sparkle", "sm")}${esc(t("mk_demo_btn"))}</button><button class="btn hot" id="clrDemo">${ic("trash", "sm")}${esc(t("clr_demo_btn"))}</button></div>
+      </div>
     </div>`;
-  $("#pw").onsubmit = async e => { e.preventDefault(); try { await api("/api/t/password", { new: $("#np").value }); ME.default_pw = false; $("#np").value = ""; toast("密碼已更新"); } catch (err) { toast(err.message); } };
-  if ($("#gen")) $("#gen").onclick = async () => { $("#gen").disabled = true; $("#gen").textContent = "產生中…"; await api("/api/t/demo", {}); S.days = null; toast("已產生示範資料"); go("/t/dash"); };
-  if ($("#clr")) $("#clr").onclick = async () => { if (!confirm("清除所有示範學生的資料？")) return; await api("/api/t/demo", { clear: true }); toast("已清除"); route(); };
+  $("#pwForm").onsubmit = async e => {
+    e.preventDefault();
+    try { await api("/api/t/password", { new: $("#npw").value }); toast(t("toast_pw_updated")); $("#npw").value = ""; }
+    catch (err) { toast(err.message); }
+  };
+  $("#mkDemo").onclick = async () => { await api("/api/t/demo", {}); toast(t("toast_demo_mk")); };
+  $("#clrDemo").onclick = async () => { await api("/api/t/demo", { clear: true }); toast(t("toast_demo_clr")); };
 }
 
 // ===================== 啟動 =====================
-(async () => {
-  try { if (TOKEN) await loadMe(); } catch (e) { ME = null; }
+async function boot() {
+  document.documentElement.lang = LANG === "zh" ? "zh-Hant" : "en";
+  if (TOKEN) { try { await loadMe(); } catch (e) { setToken(null); ME = null; } }
   route();
-})();
+}
+boot();

@@ -390,15 +390,21 @@ def lan_ip():
 
 
 def main():
+    env_port = os.environ.get("PORT")
+    default_port = int(env_port) if env_port and env_port.isdigit() else 8765
+    is_cloud = bool(env_port and env_port.isdigit())
+
     ap = argparse.ArgumentParser()
     ap.add_argument("--lan", action="store_true", help="讓同一個網路的其他裝置連線")
-    ap.add_argument("--port", type=int, default=8765)
+    ap.add_argument("--port", type=int, default=default_port)
     ap.add_argument("--no-browser", action="store_true")
     a = ap.parse_args()
+
     setup()
-    host = "0.0.0.0" if a.lan else "127.0.0.1"
+    host = "0.0.0.0" if (a.lan or is_cloud) else "127.0.0.1"
+    port_candidates = [a.port] if is_cloud else range(a.port, a.port + 20)
     httpd = None
-    for port in range(a.port, a.port + 20):
+    for port in port_candidates:
         try:
             httpd = ThreadingHTTPServer((host, port), Handler)
             break
@@ -406,15 +412,17 @@ def main():
             continue
     if not httpd:
         sys.exit("找不到可用的連接埠")
+
     url = f"http://127.0.0.1:{port}/"
     print("=" * 52)
     print("  課問 KeWen Lite 已啟動")
     print(f"  本機開啟：{url}")
-    if a.lan:
-        print(f"  同 Wi-Fi 的手機／電腦：http://{lan_ip()}:{port}/")
+    if a.lan or is_cloud:
+        print(f"  同 Wi-Fi／外部連線：http://{lan_ip()}:{port}/")
     print("  關閉這個視窗就會停止")
     print("=" * 52)
-    if not a.no_browser:
+
+    if not a.no_browser and not is_cloud:
         threading.Timer(0.8, lambda: webbrowser.open(url)).start()
     try:
         httpd.serve_forever()
