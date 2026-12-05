@@ -531,6 +531,12 @@ const I18N = {
     toast_demo_clr: "Demo data cleared",
   },
 };
+
+function applyLangMeta() {
+  document.documentElement.lang = LANG === "zh" ? "zh-Hant" : "en";
+  document.title = LANG === "zh" ? "課問 KeWen" : "KeWen";
+}
+applyLangMeta();
 const t = (k, vars = {}) => {
   const dict = I18N[LANG] || I18N.zh;
   let s = dict[k] ?? I18N.zh[k] ?? k;
@@ -540,7 +546,7 @@ const t = (k, vars = {}) => {
 function toggleLang() {
   LANG = LANG === "zh" ? "en" : "zh";
   store.set("lang", LANG);
-  document.documentElement.lang = LANG === "zh" ? "zh-Hant" : "en";
+  applyLangMeta();
   $("#root").innerHTML = "";
   route();
 }
